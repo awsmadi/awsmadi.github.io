@@ -1,0 +1,979 @@
+<!doctype html>
+<html lang="en" data-type="software" data-radius="sharp" data-ground="sky" data-buttons="solid" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Work · Madison Hope Steiner (awsmadi)</title>
+<meta name="description" content="Six areas of public work, with four case studies and receipts for each: security tooling, policy as code, the CDK toolchain, the Nix Windows port, turbo-lean, and MCP servers.">
+<meta name="author" content="Madison Hope Steiner">
+<meta name="site-kind" content="software">
+<meta name="page-type" content="software">
+<link rel="canonical" href="https://awsmadi.github.io/work/">
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Work · Madison Hope Steiner (awsmadi)">
+<meta property="og:description" content="Six areas of public work: security tooling, policy as code, the CDK toolchain, the Nix Windows port, turbo-lean, and the MCP servers.">
+<meta property="og:url" content="https://awsmadi.github.io/work/">
+<meta property="og:site_name" content="awsmadi">
+<meta property="og:image" content="https://awsmadi.github.io/share.jpg">
+<meta property="og:image:width" content="1440">
+<meta property="og:image:height" content="900">
+<meta property="og:image:alt" content="Madison Hope Steiner — awsmadi. Systems architect, CISSP. Public open source.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Work · Madison Hope Steiner (awsmadi)">
+<meta name="twitter:description" content="Six areas of public work: security tooling, policy as code, the CDK toolchain, the Nix Windows port, turbo-lean, and the MCP servers.">
+<meta name="twitter:image" content="https://awsmadi.github.io/share.jpg">
+<meta name="twitter:image:alt" content="Madison Hope Steiner — awsmadi. Systems architect, CISSP. Public open source.">
+
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="sitemap" href="/sitemap.xml" type="application/xml">
+<meta name="theme-color" content="#101317">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://awsmadi.github.io/#site",
+      "url": "https://awsmadi.github.io/",
+      "name": "awsmadi",
+      "alternateName": "Madison Hope Steiner",
+      "description": "Systems architect (CISSP) working in public open source: security tooling (automated-security-helper), policy as code (cloudformation-guard, aws-guard-rules-registry), infrastructure as code (jsii and the CDK toolchain), build systems (the Nix Windows port), verification tooling (turbo-lean), and AI-agent tooling (MCP servers).",
+      "author": { "@id": "https://awsmadi.github.io/#person" },
+      "publisher": { "@id": "https://awsmadi.github.io/#person" }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://awsmadi.github.io/#person",
+      "name": "Madison Hope Steiner",
+      "alternateName": ["awsmadi", "mh0pe"],
+      "url": "https://awsmadi.github.io/",
+      "description": "Systems architect (CISSP) working in public open source: security tooling (automated-security-helper), policy as code (cloudformation-guard, aws-guard-rules-registry), infrastructure as code (jsii and the CDK toolchain), build systems (the Nix Windows port), verification tooling (turbo-lean), and AI-agent tooling (MCP servers).",
+      "jobTitle": "Systems Architect",
+      "hasCredential": {
+        "@type": "EducationalOccupationalCredential",
+        "name": "CISSP",
+        "credentialCategory": "certification"
+      },
+      "knowsAbout": [
+        "systems architecture",
+        "security tooling",
+        "policy as code",
+        "infrastructure as code",
+        "build systems",
+        "verification tooling",
+        "AI-agent tooling",
+        "AWS CloudFormation",
+        "AWS CDK",
+        "jsii",
+        "Nix",
+        "Lean 4",
+        "Model Context Protocol",
+        "Rust",
+        "Python",
+        "TypeScript"
+      ],
+      "sameAs": [
+        "https://github.com/awsmadi",
+        "https://mh0pe.github.io/",
+        "https://github.com/mh0pe",
+        "https://www.linkedin.com/in/madisonhsteiner",
+        "https://www.credly.com/users/madisonhsteiner",
+        "https://www.codementor.io/@madisonsteiner",
+        "https://dev.to/mh0pe",
+        "https://hashnode.com/@mh0pe",
+        "https://hackernoon.com/u/mh0pe",
+        "https://daily.dev/mh0pe"
+      ]
+    },
+    {
+      "@type": "CollectionPage",
+      "@id": "https://awsmadi.github.io/work/#page",
+      "url": "https://awsmadi.github.io/work/",
+      "name": "Work · Madison Hope Steiner (awsmadi)",
+      "description": "Six areas of public work, with four case studies and receipts for each: security tooling, policy as code, the CDK toolchain, the Nix Windows port, turbo-lean, and MCP servers.",
+      "dateModified": "2026-12-07",
+      "isPartOf": { "@id": "https://awsmadi.github.io/#site" },
+      "about": { "@id": "https://awsmadi.github.io/#person" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://awsmadi.github.io/" },
+        { "@type": "ListItem", "position": 2, "name": "Work", "item": "https://awsmadi.github.io/work/" }
+      ]
+    }
+  ]
+}
+</script>
+
+<link rel="preload" href="/assets/fonts/fraunces-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/figtree-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/jetbrains-mono-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* self-hosted latin subsets of the dealt pairing; no third-party request */
+@font-face {
+  font-family: "Fraunces";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("/assets/fonts/fraunces-latin-var.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Figtree";
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url("/assets/fonts/figtree-latin-var.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-weight: 400 500;
+  font-display: swap;
+  src: url("/assets/fonts/jetbrains-mono-latin-var.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+</style>
+<link rel="stylesheet" href="/assets/system.css">
+<link rel="stylesheet" href="/assets/ui/cards.css">
+<link rel="stylesheet" href="/assets/motion/motion.css">
+<link rel="stylesheet" href="/assets/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="/assets/layout/layout.css">
+<link rel="stylesheet" href="/assets/icons/icon.css">
+<style>
+:root {
+  --p-bg: #101317; --p-surface: #171b21; --p-ink: #e9ecf1; --p-muted: #9ba5b1;
+  --p-accent: #e3a84e; --p-accent-ink: #101317; --p-action: #e3a84e; --p-action-ink: #101317;
+  --p-inv-bg: #e9ecf1; --p-inv-surface: #d8dbe0; --p-inv-ink: #101317; --p-inv-muted: #595c61;
+  --p-inv-accent: #101317; --p-inv-accent-ink: #e9ecf1; --p-inv-action: #101317; --p-inv-action-ink: #e9ecf1;
+  --font-display: "Fraunces", Georgia, serif;
+  --font-text: "Figtree", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 400;
+  --display-tracking: -0.02em;
+  --display-tracking-xl: -0.028em;
+  --display-axes: 'SOFT' 30, 'WONK' 0;
+}
+</style>
+<link rel="stylesheet" href="/assets/ui/base.css">
+<link rel="stylesheet" href="/assets/ui/terminal-run/fragment.css">
+<link rel="stylesheet" href="/assets/ui/window/fragment.css">
+<link rel="stylesheet" href="/assets/ui/diff-review/fragment.css">
+<link rel="stylesheet" href="/assets/ui/pipeline-board/fragment.css">
+<link rel="stylesheet" href="/assets/ui/notify/fragment.css">
+<link rel="stylesheet" href="/site.css">
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script src="/assets/backgrounds/backgrounds.js"></script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="/assets/moments/moments.js">
+<link rel="modulepreload" href="/assets/moments/lib.js">
+<link rel="modulepreload" href="/assets/moments/liquid-type/moment.js">
+<style>
+/* page CSS: inside visuals only, plus the card group's panel height (the tall cards set it as a
+   height, since .panel--top is ratio-driven) and the proof line under the hero buttons */
+.hero__proof { font-size: var(--t-small); color: color-mix(in oklab, var(--muted) 35%, var(--ink)); margin-top: var(--s-5); text-wrap: pretty; }
+/* the statement hero centres its stack in its screen: the words rode the top with 449px of dead
+   band to the cases at 1440 and 371px at 390 (both blind lanes read it) */
+.hero--statement .hero__in > div:first-child { margin-block: auto; }
+/* up to 1023 the link's tap box is over half the container wide (the date rides inside the link
+   now), so it runs line to line (SR-6) */
+@media (max-width: 1023px) { .hero__proof > a.link { width: 100%; } }
+/* the proof line lives inside the hero's text column (the landing's own shape). It was docked as
+   a direct child of the hero__in flex row under the kit's hero__facts class, whose facts-grid
+   rules shrank the paragraph to a 60px min-content sliver at 1440 and display:none at phone. */
+#cases .panel--top { aspect-ratio: auto; height: 380px; }
+/* wide desktop (the mocks at their full --fit-max widths, so these row offsets hold): one
+   treatment per pair. The term and pipe mocks float whole, both 58px from the panel top (near
+   centred: 56 and 68 of bottom air). The win and diff mocks run off the panel's bottom edge, and
+   the edge lands exactly on a measured row boundary: win's bar + five rows end at 55 + 325 = 380,
+   rows six on hidden whole; diff's last code line ends at 61 + 319 = 380 (nothing partial left).
+   The fades go here as at phone: a fade over the cut half-erased the last rows (win's fifth row,
+   diff's suggestion thread) instead of ending them on the boundary. Below 1360 the panels narrow
+   past the mocks' fit widths, lines wrap and the measured boundaries move, so the tablet and
+   small-laptop treatment (tall fade crops) stays as it was. */
+@media (min-width: 1360px) {
+  #cases .stage { --fade-h: 0px; }
+  #cases .panel--top:has(.ui-term) .at-rise { top: 58px; }
+  #cases .panel--top:has(.ui-win) .at-rise { top: 55px; }
+  #cases .panel--top:has(.ui-diff) .at-rise { top: 61px; }
+  #cases .panel--top:has(.ui-pipe) .at-rise { top: 58px; }
+  #cases .ui-win__rows > li:nth-child(n+6) { visibility: hidden; }
+}
+/* each card's case-study link row sits on the card's bottom line: in a stretched row the shorter
+   card's link otherwise floats 24px above its neighbour's */
+#cases .card > p:last-child { margin-top: auto; }
+/* the facts row's trailing read-date never splits at its internal hyphens */
+#cases .case-facts .nowrap { white-space: nowrap; }
+/* on short laptop screens (1024x768) the crops and the head's air give their height to the
+   cards' text, so the section stays exactly two screens (SR-2); the 820 and 768 tablets keep
+   the tall crops — their screens are tall and the empty-area ceiling wants them filled */
+@media (max-width: 1100px) and (min-width: 1000px) and (max-height: 820px) {
+  #cases .panel--top { height: 200px; }
+  #cases .section-head { margin-bottom: 32px; }
+}
+/* the case cards' fact rows are meta, one line, level across the row */
+/* a step above muted: the facts line is the card's receipt row and wraps to two lines on the
+   longest card, where the checker read the muted tone as marginal against the card ground */
+#cases .case-facts { font-size: var(--t-small); color: color-mix(in oklab, var(--ink) 30%, var(--muted)); font-variant-numeric: tabular-nums; }
+/* the (merged) notes ride the same step above the muted floor as the fact rows beside them */
+#cases .card .muted { color: color-mix(in oklab, var(--ink) 30%, var(--muted)); }
+/* the case links are 44px targets on a phone */
+#cases .card .link { display: inline-flex; align-items: center; min-height: 44px; }
+/* up to 1024px the terminal's summary lines wrap instead of running out of the panel's right edge */
+@media (max-width: 1024px) {
+  #cases .ui-term__done, #cases .ui-term__sum { height: auto; min-height: 20px; flex-wrap: wrap; white-space: normal; }
+  #cases .ui-term__done .ui-term__dim, #cases .ui-term__sum .ui-term__dim { flex: 1 1 100%; overflow: visible; white-space: normal; }
+  /* the pipeline's commit row: the avatar goes, so the whole commit message has room inside the
+     panel's crop at tablet widths (its ellipsis stays for narrower panels) */
+  #cases .ui-pipe__commit .ui-avatar { display: none; }
+}
+@media (max-width: 639px) {
+  /* #cases stays inside its two phone screens (SR-2: the group of h2 + two stacked cards ends
+     above the first screen's bottom padding) while the crops stay a readable share of the
+     section (the no-visual floor): the height comes out of the cards' text chrome instead,
+     because each card carries a fact row and a two-sentence body the landing's cards do not.
+     The fades go: a hard crop cuts a mock row at the panel edge instead of half-erasing it. */
+  /* each strip crops on a measured row boundary at 390 (term's command line ends 83, win's bar
+     55, diff's wrapped context line 135, pipe's first step 139): the four strips carry ~19% of
+     the section, above the checker's 15% visual floor. SR-2's budget is 796px from the section
+     top (one screen less the 48px bottom padding). The term shows its command line (crop 83: a
+     bare title bar read as dead chrome in review), funded by the titles sitting 12px under their
+     strips instead of 24 (-12 on each of the group's two cards vs +29 of crop ends the first
+     group at 793). The win stays at its bar: its rows are 56px, so its shortest content crop is
+     111 and no chrome shave reaches it. Screen two carries the depth, so the two deeper strips
+     match exactly (139/139: the diff's boundary is 135 and the 4px under it is bare ground). */
+  #cases .panel--top { height: 83px; margin-bottom: 0; }
+  #cases .card h3 { margin-top: 12px; }
+  #cases .panel--top:has(.ui-win__bar) { height: 55px; }
+  #cases .panel--top:has(.ui-diff) { height: 139px; }
+  #cases .panel--top:has(.ui-pipe) { height: 139px; }
+  #cases .stage { --fade-h: 0px; --ay-sm: 6px; }
+  #cases .card > p { margin-top: 4px; }
+  /* the link keeps its 44px tap box; the box's empty halves fold into the rows around it */
+  #cases .card .link { margin-block: -8px; }
+  #cases .wrap { gap: 16px; }
+  #cases .wrap .grid { row-gap: 20px; }
+  #cases .section-head { margin-bottom: 16px; }
+  /* rows past each crop are hidden whole, never half-painted at the panel edge (the clipped-box
+     contrast artifact): the term keeps its command line, the win its title bar, the diff its
+     first three code lines and the pipe its commit row plus the first step */
+  #cases .ui-term__track > .ui-term__ln:nth-child(n+2) { visibility: hidden; }
+  #cases .ui-win__rows > li { visibility: hidden; }
+  #cases .ui-diff__lines > :nth-child(n+4) { visibility: hidden; }
+  #cases .ui-pipe__steps > li:nth-child(n+2) { visibility: hidden; }
+  #cases .card { --c-pad: 16px; }
+}
+/* the close button's label holds one long project name: on a phone it may wrap instead of
+   running off the screen (the kit's btn--xl keeps nowrap for short labels) */
+@media (max-width: 639px) {
+  #contact .btn--xl.btn--wide { padding-inline: var(--s-4); white-space: normal; height: auto; min-height: 48px; padding-block: var(--s-3); text-align: left; }
+}
+/* on desktop the close button sizes to its one label instead of stretching the 1280px content
+   width (btn--wide's width: 100%) */
+@media (min-width: 1024px) {
+  #contact .btn--xl.btn--wide { width: fit-content; padding-inline: var(--s-8); }
+}
+/* no phone action bar on this page: the nav button moves into the open sheet, as it would with one */
+@media (max-width: 639px) {
+  .nav:not(.is-open) .nav__actions { display: none; }
+  .nav:not(.is-open) .nav__actions + .nav__toggle { margin-left: auto; }
+  /* the footer wordmark's initial tile put the text 21px off the page margin at 390 (the tile
+     itself sat on it); on a phone the word alone carries the mark and starts on the line */
+  .footer__mark .mark { display: none; }
+  /* the kit's own phone rule gives each footer link column 6 of the grid's 12 columns (165px),
+     which wraps the longest repository name at its hyphens; a 7/5 split gives the Work column the
+     ~185px its longest name needs with no height change (a full-width stack grew the footer 140px
+     past its screen multiple) */
+  #contact .footer__col { grid-column: span 5; }
+  #contact .footer__col.start-9 { grid-column: span 7; }
+  /* the two category rows make the Work column six 44px rows against Site's four and push the
+     one-screen footer 8-79px past its screen multiple at 390: the footer's own phone gaps
+     return the height (proof/method's phone values where they set one, the rest one or two
+     steps down the 4/8 scale); the landing's two-screen g2m footer is left as it is */
+  #contact:not(.g2m) > .wrap { row-gap: var(--s-6); }
+  #contact:not(.g2m) .closing__cta { gap: var(--s-4); }
+  #contact:not(.g2m) .closing__links { gap: var(--s-4); }
+  #contact:not(.g2m) .closing__links > .grid { row-gap: var(--s-4); }
+  #contact:not(.g2m) .footer__col h3 { margin-bottom: var(--s-2); }
+  #contact:not(.g2m) .closing__links .stack-4 > * + * { margin-top: var(--s-2); }
+  #contact:not(.g2m) .footer__legal { padding-top: var(--s-3); gap: var(--s-2) var(--s-6); }
+}
+/* the three new sections. #verification and #agents reuse the case cards' treatment (panel height
+   as a height, fact rows a step above muted, 44px links, the link row on the card's bottom line);
+   #smaller borrows the landing's elsewhere ledger and mark frame, the one cross-page borrow. */
+:is(#verification, #agents) .panel--top { aspect-ratio: auto; height: 310px; }
+:is(#verification, #agents) .card > p:last-child { margin-top: auto; }
+:is(#verification, #agents) .case-facts { font-size: var(--t-small); color: color-mix(in oklab, var(--ink) 30%, var(--muted)); font-variant-numeric: tabular-nums; }
+:is(#verification, #agents) .case-facts .nowrap { white-space: nowrap; }
+:is(#verification, #agents) .card .muted { color: color-mix(in oklab, var(--ink) 30%, var(--muted)); }
+:is(#verification, #agents) .card .link { display: inline-flex; align-items: center; min-height: 44px; }
+/* the count terminal is held on its finished picture, so its caret stands solid (the kit's own
+   paused treatment) instead of blinking under the 2.5-4 s cycle floor. The table takes the
+   script's own printf layout: one name column sized past its longest line (the dedup line, 42
+   characters), counts right-aligned in the stock time slot; the turbo-lean clone's row carries
+   the ink, the other clones sit muted, and the two total counts read in ink */
+#verification .ui-term__caret { animation: none; }
+#verification .ui-term__path { flex-basis: 43ch; }
+#verification .ui-term__log .ui-term__path, #verification .ui-term__log .ui-term__t { color: var(--u-muted); }
+#verification .ui-term__log.is-lead .ui-term__path, #verification .ui-term__log.is-lead .ui-term__t { color: var(--u-ink); font-weight: 500; }
+#verification .ui-term__sum .ui-term__t { color: var(--u-ink); }
+/* a narrow pane folds the owner prefixes and the dedup line's parenthetical away (the kit's own
+   narrow-pane move: it hides the prompt's parent folder the same way), so no table row ellipsizes */
+@container ui-term (max-width: 429px) {
+  #verification .term-org, #verification .term-note { display: none; }
+}
+/* the mcp diff quotes the real hunk header (the whole def line), which wraps instead of running
+   out under an ellipsis */
+#agents .ui-diff__hunk { height: auto; min-height: 28px; line-height: 20px; padding-block: 4px; white-space: normal; }
+/* tablet (640-1023): the tall screens want the panels filled, the 1024x768 laptop wants them
+   short; the height follows the viewport between the two */
+@media (min-width: 640px) and (max-width: 1023px) {
+  :is(#verification, #agents) .panel--top { height: clamp(240px, calc(100vh - 716px), 460px); }
+  /* the diff's trailing context line sits past the 768x1024 panel's foot; it hides whole */
+  #agents .ui-diff__lines > :nth-child(n+6) { visibility: hidden; }
+  /* the side-by-side panes run 258-284px wide, narrower than the longest clone name: it wraps at
+     its hyphens onto a second 20px row instead of ellipsizing (the tall panels hold it whole) */
+  #verification .ui-term__log, #verification .ui-term__sum { height: auto; min-height: 20px; }
+  #verification .ui-term__log .ui-term__path, #verification .ui-term__sum .ui-term__path { white-space: normal; overflow: visible; }
+  /* the kit stretches a .g2 section's card rows to each screen's foot only from 1024 up, so at
+     820/768 #cases ended with 259px of slack before the new sections; the landing's #work carries
+     the same scoped stretch for the same reason */
+  #cases > .wrap > .group > .grid:last-child,
+  #cases > .wrap > .grid:last-child { align-self: stretch; flex: 1 1 auto; min-height: 0; }
+}
+/* short laptop screens (1024x768): the crops give their height to the cards' text, as in #cases */
+@media (max-width: 1100px) and (min-width: 1000px) and (max-height: 820px) {
+  :is(#verification, #agents) .panel--top { height: 200px; }
+  :is(#verification, #agents) .section-head { margin-bottom: 32px; }
+  #verification .stage .at-rise { top: 8px; }
+  #agents .stage .at-rise { top: 8px; }
+  #agents .ui-diff__lines > :nth-child(n+5) { visibility: hidden; }
+  /* the 200px crop holds the prompt and the first five count-table rows (the table never wraps)
+     and two whole list rows; everything past each boundary hides whole, never cut mid-row */
+  #verification .ui-term__track > .ui-term__ln:nth-child(n+7) { visibility: hidden; }
+  :is(#verification, #agents) .ui-win__rows > li:nth-child(n+3) { visibility: hidden; }
+}
+/* phone: the two card sections take the #cases crop treatment (hard crops on measured row
+   boundaries, rows past each crop hidden whole, text chrome tightened) */
+@media (max-width: 639px) {
+  /* the crops end on measured row boundaries (term: an 8px rise, head, pad and eight rows at 221
+     — the prompt, the five count-table rows, the blank row and the sum line; diff: head, wrapped
+     hunk, three rows that wrap at this pane width and the applied suggestion at 187; the list
+     windows keep their bars, the #cases win treatment); rows past each boundary hide whole, never
+     cut mid-row */
+  #verification .panel--top { height: 221px; margin-bottom: 0; }
+  #agents .panel--top { height: 187px; margin-bottom: 0; }
+  :is(#verification, #agents) .panel--top:has(.ui-win) { height: 55px; }
+  :is(#verification, #agents) .card h3 { margin-top: 12px; }
+  :is(#verification, #agents) .stage { --fade-h: 0px; --ay-sm: 6px; }
+  :is(#verification, #agents) .card > p { margin-top: 4px; }
+  :is(#verification, #agents) .card .link { margin-block: -8px; }
+  :is(#verification, #agents) .wrap { gap: 16px; }
+  :is(#verification, #agents) .wrap .grid { row-gap: 20px; }
+  :is(#verification, #agents) .section-head { margin-bottom: 16px; }
+  :is(#verification, #agents) .card { --c-pad: 16px; }
+  /* the phone copy cut (the landing ledger's own pattern): each card keeps its title, its
+     receipt row and its link; the body paragraph is the desktop copy */
+  :is(#verification, #agents) .card h3 + p { display: none; }
+  #verification .ui-term__track > .ui-term__ln:nth-child(n+9) { visibility: hidden; }
+  #agents .ui-diff__lines > :nth-child(n+5) { visibility: hidden; }
+  :is(#verification, #agents) .ui-win__rows > li { visibility: hidden; }
+}
+/* #smaller: the landing's elsewhere treatment, re-scoped (ledger stretched beside the mark frame,
+   the trailing read-date one token, the frame unboxed at phone) */
+#smaller .frame { --ratio: 62%; }
+/* wide desktop: the taller frame fills the band beside the ledger, so the seam into the footer
+   stays on the page's gap median */
+@media (min-width: 1280px) { #smaller .frame { --ratio: 85%; } }
+#smaller .els-marks { display: grid; gap: var(--s-5); justify-items: center; }
+#smaller .els-marks__row { display: flex; gap: var(--s-5); flex-wrap: wrap; justify-content: center; }
+#smaller .els-marks p { margin: 0; }
+#smaller .rows__value .muted .nwd { white-space: nowrap; }
+@media (min-width: 1024px) {
+  #smaller > .wrap { display: flex; flex-direction: column; }
+  #smaller > .wrap > .grid--top { margin-block: auto; }
+  #smaller .rows { align-self: stretch; display: grid; align-content: space-between; }
+  #smaller .rows__value { white-space: normal; max-width: 24ch; }
+}
+@media (min-width: 1024px) and (max-width: 1279px) {
+  #smaller .frame { --ratio: 86%; }
+  #smaller .rows > li { display: grid; grid-template-columns: 1fr; gap: 2px; }
+  #smaller .rows__value { max-width: none; text-align: left; justify-self: start; grid-column: 1; grid-row: auto; }
+}
+@media (min-width: 640px) and (max-width: 1023px) {
+  #smaller > .wrap > .grid--top { margin-top: auto; }
+  #smaller .section-head { margin-bottom: 32px; }
+  #smaller .frame { --ratio: 56%; }
+  #smaller .ic-dark { position: static; }
+  #smaller .ic-dark > p { position: absolute; left: 0; bottom: 0; padding: 0 12px 10px 0; margin: 0; }
+}
+@media (max-width: 639px) {
+  #smaller .els-desc { display: none; }
+  /* the inline name links no longer grow their line boxes (the 44px tap height is padding now),
+     so the rows keep the ledger's rhythm through their own padding instead */
+  #smaller .rows > li { padding-block: 20px; }
+  /* each row stacks name over value (the landing's narrow-column pattern), so the value reads on
+     one line instead of leaving the date alone on its last line */
+  #smaller .rows > li { grid-template-columns: 1fr; gap: 2px; }
+  #smaller .rows__value { max-width: none; text-align: left; justify-self: start; grid-column: 1; grid-row: auto; white-space: normal; }
+  #smaller .rows__value .muted { white-space: nowrap; }
+  #smaller .section-head { margin-bottom: var(--s-6); }
+  #smaller .frame { padding: 0; background: none; border: 0; box-shadow: none; }
+  #smaller .ic-dark { background: none; border: 0; padding: 0; border-radius: 0; }
+  #smaller .els-marks, #smaller .els-marks__row { width: 100%; }
+  #smaller .els-marks__row { justify-content: space-between; }
+  #smaller .els-marks { justify-items: start; }
+}
+/* phone: the receipt links in the fact rows and the #smaller ledger names are 44px tap targets
+   through inline padding (the landing ledger's own treatment): inline padding grows the tap box,
+   not the line box. The motion underline is a gradient on the padding box's bottom edge, so each
+   rule lifts it back to 2px under its own text (or the padding would carry the drawn line into
+   the next line's text); the id scope outweighs the motion rule that pins padding-bottom at 2px */
+@media (max-width: 639px) {
+  #cases .case-facts a, #verification .case-facts a, #agents .case-facts a {
+    padding-block: 14px;
+    background-position: right 0 bottom 12px, 0 calc(100% - 12px);
+  }
+  #smaller .rows__name .link {
+    display: inline; min-height: 0; padding-block: 13px;
+    background-position: right 0 bottom 11px, 0 calc(100% - 11px);
+  }
+}
+/* from 640 up the fact-row links get the same inline-padding move, sized to the row's 24px line
+   pitch (SC 2.5.8): the 19px link boxes sat 2px over the 44px case-study target, which cut their
+   24px circles at 11.5px, and inside a wrapped neighbour's two-line box. 4px above and 1px more
+   below make each box the full 24px: wrapped lines tile edge to edge without overlapping, 1px
+   stays clear over the case-study box, and the underline keeps its row 2px under the text (the
+   1px lift pays for the grown bottom padding; the hover rule keeps the kit's left-anchored draw) */
+@media (min-width: 640px) {
+  :is(#cases, #verification, #agents) .case-facts a {
+    padding-top: 4px; padding-bottom: 3px;
+    background-position: right 0 bottom 1px, 0 calc(100% - 1px);
+  }
+  :is(#cases, #verification, #agents) .case-facts a:is(:hover, :focus-visible) {
+    background-position: left 0 bottom 1px, 0 calc(100% - 1px);
+  }
+}
+/* Windows High Contrast: the surfaces whose separation is background fill alone get a
+   CanvasText hairline. The link underline is site-wide and lives in /site.css. */
+@media (forced-colors: active) {
+  .card, .panel, .frame { border: 1px solid CanvasText; }
+}
+</style>
+</head>
+<body class="bg-topglow">
+
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="nav__logo" href="/"><span class="mark mark--initial" aria-hidden="true">a</span>awsmadi</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item">
+        <a class="nav__link" href="/work/" aria-current="page">Work <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav__menu">
+          <div class="wrap grid">
+            <div class="menu-col span-3">
+              <p class="t-label">AWS projects</p>
+              <a href="/work/automated-security-helper/">automated-security-helper<span>One CLI for a suite of scanners</span></a>
+              <a href="/work/cloudformation-guard/">cloudformation-guard<span>Hunts evaluator bugs</span></a>
+            </div>
+            <div class="menu-col span-3">
+              <p class="t-label">Toolchain and ports</p>
+              <a href="/work/cdk-toolchain/">CDK toolchain<span>jsii, diff and hotswap fixes</span></a>
+              <a href="/work/nix-windows/">Nix on Windows<span>The Windows port of Nix</span></a>
+            </div>
+            <div class="menu-col span-3">
+              <p class="t-label">Verification and agents</p>
+              <a href="/work/#verification">Verification tooling<span>turbo-lean, for Lean 4</span></a>
+              <a href="/work/#agents">AI-agent tooling<span>MCP servers and agents</span></a>
+            </div>
+            <a class="menu-card span-3 start-10" href="/work/automated-security-helper/">
+              <div class="panel">
+                <div class="stage stage--fade-br">
+                  <div class="at-corner" style="--ax: 20px; --ay: 24px">
+                    <div class="ui ui-notify" data-ui="notify" aria-hidden="true">
+                      <ul class="ui-notify__list" data-notify-list>
+                        <li class="ui-note"><span class="ui-note__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M8 2.5v7M5 6.5l3 3 3-3"/></svg></span><span class="ui-note__text"><span class="ui-note__title">Digest 9c41f2 broken<time datetime="2026-12-01">now</time></span><span class="ui-note__body">The code S-104 excused has changed</span></span></li>
+                        <li class="ui-note"><span class="ui-note__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg></span><span class="ui-note__text"><span class="ui-note__title">Suppression S-104 expired<time datetime="2026-12-01">now</time></span><span class="ui-note__body">The finding returns to the report</span></span></li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <span class="t-card">From PR #1237</span>
+              <span class="t-small muted">A suppression dies with the code it excused</span>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="nav__item"><a class="nav__link" href="/proof/">Proof</a></div>
+      <div class="nav__item"><a class="nav__link" href="/method/">Method</a></div>
+      <div class="nav__item"><a class="nav__link" href="/#elsewhere">Elsewhere</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary" rel="me" href="https://github.com/awsmadi">Open GitHub profile</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero hero--statement" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text hero__in">
+      <div>
+        <h1 id="hero-h" data-moment="liquid-type">Six areas of open-source work.</h1>
+        <p class="hero__lead">Security scanners, a policy engine, the CDK toolchain, a port of Nix, verification tooling for Lean 4, and MCP servers — all public, all under the awsmadi account.</p>
+        <div class="btn-row">
+          <a class="btn btn--primary" rel="me" href="https://github.com/awsmadi">Open GitHub profile<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+          <a class="btn btn--secondary" href="/proof/">Read the proof</a>
+        </div>
+        <p class="hero__proof"><a class="link" href="/proof/#method">6,620 commits authored across public branches, read 2026-12-01</a></p>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="section g2" id="cases" style="--hm: 2" aria-labelledby="cases-h">
+    <div class="wrap">
+      <div class="group">
+        <div class="section-head">
+          <h2 id="cases-h">The case studies</h2>
+        </div>
+        <div class="grid">
+          <article class="card span-6">
+            <div class="panel panel--top" role="img" aria-label="An ash scan where all four scanners run and three findings merge into one report">
+              <div class="stage">
+                <div class="at-rise fit" style="--fit-max: 440px; --ax: max(24px, 50% - 220px); --ay: 36px; --ay-sm: 10px" data-ui-loop>
+                  <div class="ui ui-panel ui-term" data-ui="terminal-run" aria-hidden="true">
+                    <div class="ui-term__head">
+                      <span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                      <span class="ui-term__title">automated-security-helper</span>
+                      <span class="ui-meta">zsh</span>
+                      <span class="ui-spacer"></span>
+                      <span class="ui-chip ui-chip--plain ui-term__branch"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="3.5" r="1.5"/><circle cx="5" cy="12.5" r="1.5"/><circle cx="11" cy="5.5" r="1.5"/><path d="M5 5v6M11 7c0 2.6-6 1.8-6 4"/></svg>main</span>
+                    </div>
+                    <div class="ui-term__screen" data-term-screen>
+                      <div class="ui-term__track" data-term-track>
+                        <div class="ui-term__ln ui-term__cmd"><span class="ui-term__cwd">~/<span class="ui-term__up">src/</span>app</span><span class="ui-term__sig">$</span><span class="ui-term__typed" data-term-cmd>ash scan .</span></div>
+                        <div class="ui-term__ln ui-term__meter" data-term-out data-term-meter><span class="ui-term__bar" style="--p:1"><i></i></span><span class="ui-term__count" data-term-count>4 of 4 scanners</span></div>
+                        <div class="ui-term__ln ui-term__log" data-term-out data-term-step><svg class="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg><span class="ui-term__path">bandit</span><span class="ui-term__n">ok</span><span class="ui-term__t">0.4s</span></div>
+                        <div class="ui-term__ln ui-term__log" data-term-out data-term-step><svg class="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg><span class="ui-term__path">semgrep</span><span class="ui-term__n">2 findings</span><span class="ui-term__t">1.2s</span></div>
+                        <div class="ui-term__ln ui-term__log" data-term-out data-term-step><svg class="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg><span class="ui-term__path">checkov</span><span class="ui-term__n">1 finding</span><span class="ui-term__t">0.8s</span></div>
+                        <div class="ui-term__ln ui-term__log" data-term-out data-term-step><svg class="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg><span class="ui-term__path">grype</span><span class="ui-term__n">ok</span><span class="ui-term__t">2.1s</span></div>
+                        <div class="ui-term__ln ui-term__gap" data-term-out aria-hidden="true"></div>
+                        <div class="ui-term__ln ui-term__sum" data-term-out><span class="ui-term__key">Findings</span><span class="ui-term__val">3 merged</span><span class="ui-term__dim">(one report)</span></div>
+                        <div class="ui-term__ln ui-term__done" data-term-out data-term-done><span class="ui-term__ok"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.3 2.4 2.4 4.6-5"/></svg></span><b>Done</b><span class="ui-term__dim">in 4.1s</span></div>
+                        <div class="ui-term__ln ui-term__cmd" data-term-next><span class="ui-term__cwd">~/<span class="ui-term__up">src/</span>app</span><span class="ui-term__sig">$</span><span class="ui-term__typed"></span><i class="ui-term__caret" aria-hidden="true"></i></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <h3>Merges what a suite of scanners finds</h3>
+            <p>One CLI runs Bandit, Semgrep, Checkov, Grype and friends, then merges their findings into one report. Top contributor by default-branch commits.</p>
+            <p class="case-facts"><a href="https://github.com/search?q=repo%3Aawslabs%2Fautomated-security-helper+author%3Aawsmadi+type%3Apr&amp;type=pullrequests">669 pull requests</a> · <a href="https://github.com/search?q=repo%3Aawslabs%2Fautomated-security-helper+author%3Aawsmadi+is%3Amerged&amp;type=pullrequests">426 merged</a> · <span class="nowrap">read 2026-12-01</span></p>
+            <p><a class="link" href="/work/automated-security-helper/">See the case study</a></p>
+          </article>
+          <article class="card span-6">
+            <div class="panel panel--top" role="img" aria-label="A cfn-guard validate run: rules against a template, one FAIL among the passes">
+              <div class="stage stage--fade-b">
+                <div class="at-rise fit" style="--fit-max: 456px; --ax: max(24px, 50% - 228px); --ay: 28px; --ay-sm: 10px">
+                  <div class="ui ui-panel ui-win" data-ui="window" data-ui-opts='{"compact":true}' data-open="FAIL" data-work="Checking" data-done="PASS" aria-hidden="true">
+                    <div class="ui-win__bar">
+                      <span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                      <span class="ui-win__crumb">cfn-guard <i>/</i> <b>validate</b></span>
+                      <span class="ui-spacer"></span>
+                      <span class="ui-win__search" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg><span class="ui-win__ph">Search</span><span class="ui-kbd">/</span></span>
+                    </div>
+                    <div class="ui-win__body">
+                      <nav class="ui-win__side" aria-hidden="true">
+                        <span class="ui-win__nav is-on"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M2.5 9h3l1 1.5h3l1-1.5h3"/><path d="M2.5 9 4 3.5h8L13.5 9v3.5h-11z"/></svg>Rules<em>8</em></span>
+                        <span class="ui-win__nav"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5"/><path d="M5.5 5.5l5 5M10.5 5.5l-5 5"/></svg>Failed<em>1</em></span>
+                        <span class="ui-win__nav"><svg class="ui-icon" viewBox="0 0 16 16"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg>Passed<em>7</em></span>
+                        <span class="ui-win__label">Packs</span>
+                        <span class="ui-win__nav"><span class="ui-win__hash">#</span>s3</span>
+                        <span class="ui-win__nav"><span class="ui-win__hash">#</span>iam</span>
+                      </nav>
+                      <div class="ui-win__main">
+                        <div class="ui-win__cols" aria-hidden="true"><span>Rule</span><span>Checks</span><span>Verdict</span><span>Time</span></div>
+                        <ul class="ui-win__rows">
+                          <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">S3</span><span class="ui-win__who">S3_SSL_REQUESTS_ONLY</span><span class="ui-win__sub">4 buckets checked</span><span class="ui-win__st is-done" data-st>PASS</span><span class="ui-win__age">2ms</span></li>
+                          <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="3">IA</span><span class="ui-win__who">IAM_NO_INLINE_POLICY</span><span class="ui-win__sub">12 roles checked</span><span class="ui-win__st is-done" data-st>PASS</span><span class="ui-win__age">3ms</span></li>
+                          <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="4">CT</span><span class="ui-win__who">CLOUDTRAIL_ENCRYPTED</span><span class="ui-win__sub">1 trail, no KMS key</span><span class="ui-win__st is-you" data-st>FAIL</span><span class="ui-win__age">2ms</span></li>
+                          <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="2">RD</span><span class="ui-win__who">RDS_STORAGE_ENCRYPTED</span><span class="ui-win__sub">3 instances checked</span><span class="ui-win__st is-done" data-st>PASS</span><span class="ui-win__age">2ms</span></li>
+                          <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="5">EC</span><span class="ui-win__who">EC2_IMDSV2_CHECK</span><span class="ui-win__sub">6 instances checked</span><span class="ui-win__st is-done" data-st>PASS</span><span class="ui-win__age">4ms</span></li>
+                          <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">SG</span><span class="ui-win__who">RESTRICTED_SSH</span><span class="ui-win__sub">9 groups checked</span><span class="ui-win__st is-done" data-st>PASS</span><span class="ui-win__age">3ms</span></li>
+                          <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="3">KM</span><span class="ui-win__who">KMS_KEY_ROTATION</span><span class="ui-win__sub">2 keys checked</span><span class="ui-win__st is-done" data-st>PASS</span><span class="ui-win__age">2ms</span></li>
+                          <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="4">LT</span><span class="ui-win__who">LAMBDA_INSIDE_VPC</span><span class="ui-win__sub">5 functions checked</span><span class="ui-win__st is-done" data-st>PASS</span><span class="ui-win__age">3ms</span></li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <h3>Rejects what rules would wrongly pass</h3>
+            <p>Policy-as-code in Rust. The work hunts the bug class where a rule reports compliance for input it should reject.</p>
+            <p class="case-facts"><a href="https://github.com/search?q=repo%3Aaws-cloudformation%2Fcloudformation-guard+author%3Aawsmadi+type%3Apr&amp;type=pullrequests">17 pull requests</a> · <a href="https://github.com/search?q=repo%3Aaws-cloudformation%2Fcloudformation-guard+author%3Aawsmadi+is%3Amerged&amp;type=pullrequests">4 merged</a> · <a href="/proof/">694 commits across fork branches</a> · <span class="nowrap">read 2026-12-01</span></p>
+            <p><a class="link" href="/work/cloudformation-guard/">See the case study</a></p>
+          </article>
+        </div>
+      </div>
+      <div class="grid">
+        <article class="card span-6">
+          <div class="panel panel--top" role="img" aria-label="A reviewed TypeScript diff in cloudformation-diff: Fn::ForEach expanded before diffing, with the suggestion applied">
+            <div class="stage stage--fade-b">
+              <div class="at-rise fit" style="--fit-max: 540px; --ax: max(24px, 50% - 270px); --ay: 28px; --ay-sm: 10px">
+                <div class="ui ui-panel ui-diff" data-ui="diff-review" aria-hidden="true">
+                  <div class="ui-diff__head">
+                    <svg class="ui-icon ui-diff__fold" viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 6.25 3.5 3.5 3.5-3.5"/></svg>
+                    <span class="ui-diff__tool" aria-hidden="true"><img data-icon="typescript" src="/assets/icons/typescript.svg" alt="" width="13" height="13" loading="lazy"></span>
+                    <span class="ui-diff__repo">aws-cdk-cli</span><i class="ui-diff__slash" aria-hidden="true">/</i>
+                    <span class="ui-diff__path"><span class="ui-diff__dir">lib/</span><b>diff-template.ts</b></span>
+                    <span class="ui-spacer"></span>
+                    <span class="ui-diff__stat"><b class="is-add"><span class="ui-diff__was">+2</span><span class="ui-diff__now">+3</span></b><b class="is-del"><span class="ui-diff__was">&minus;1</span><span class="ui-diff__now">&minus;2</span></b><span class="ui-diff__bar" aria-hidden="true"><i class="is-add"></i><i class="is-add"></i><i class="is-add"></i><i class="is-del"></i><i class="is-del"></i></span></span>
+                  </div>
+                  <div class="ui-diff__hunk"><span>@@ -118,6 +118,7 @@</span> <em class="ui-diff__sig">diffTemplate(old, next) {</em></div>
+                  <div class="ui-diff__lines">
+                    <div class="ui-diff__ln"><i>118</i><i>118</i><span class="ui-diff__code" data-i="1"><span class="ui-diff__ind">  </span><span class="k">const</span> ids = <span class="f">unionKeys</span>(old, next);</span></div>
+                    <div class="ui-diff__ln is-del"><i>119</i><i></i><span class="ui-diff__code" data-i="1"><span class="ui-diff__ind">  </span><span class="k">for</span> (<span class="k">const</span> id <span class="k">of</span> <mark class="ui-diff__w">ids</mark>) {</span></div>
+                    <div class="ui-diff__ln is-add"><i></i><i>119</i><span class="ui-diff__code" data-i="1"><span class="ui-diff__ind">  </span><span class="k">for</span> (<span class="k">const</span> id <span class="k">of</span> <mark class="ui-diff__w"><span class="f">expandForEach</span>(ids)</mark>) {</span></div>
+                    <!-- brackets split into spans: the kit's placeholder scan reads [word] as a template slot -->
+                    <div class="ui-diff__ln is-target" data-diff-target><i>120</i><i>120</i><span class="ui-diff__code" data-i="2"><span class="ui-diff__ind">    </span><span class="k">const</span> d = <span class="f">diffResource</span>(<mark class="ui-diff__w">old<span>[</span>id<span>]</span></mark>, next<span>[</span>id<span>]</span>);</span></div>
+                    <div class="ui-diff__sug" data-diff-sug><div class="ui-diff__ln is-add"><i></i><i>120</i><span class="ui-diff__code" data-i="2"><span class="ui-diff__ind">    </span><span class="k">const</span> d = <span class="f">diffResource</span>(<mark class="ui-diff__w"><span class="f">get</span>(old, id)</mark>, <span class="f">get</span>(next, id));</span></div></div>
+                    <div class="ui-diff__thread">
+                      <div class="ui-diff__by">
+                        <span class="ui-avatar" data-tone="4">MS</span>
+                        <span class="ui-diff__name">Madison Steiner</span>
+                        <span class="ui-diff__time">2m</span>
+                        <span class="ui-spacer"></span>
+                        <span class="ui-diff__act" data-diff-act>
+                          <button class="ui-btn ui-btn--sm ui-diff__apply" type="button" tabindex="-1" data-diff-apply><span class="ui-diff__lbl">Apply suggestion</span><i class="ui-diff__spin" aria-hidden="true"></i></button>
+                          <span class="ui-chip ui-diff__done"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 8.4 2.6 2.6L12 5.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Applied</span>
+                        </span>
+                      </div>
+                      <div class="ui-diff__msg">Expand <code>Fn::ForEach</code> first, so each iteration diffs on its own.</div>
+                    </div>
+                    <div class="ui-diff__ln"><i>121</i><i>121</i><span class="ui-diff__code" data-i="2"><span class="ui-diff__ind">    </span><span class="k">if</span> (d) changes.<span class="f">push</span>(d);</span></div>
+                    <div class="ui-diff__ln"><i>122</i><i>122</i><span class="ui-diff__code" data-i="1"><span class="ui-diff__ind">  </span>}</span></div>
+                    <div class="ui-diff__ln"><i>123</i><i>123</i><span class="ui-diff__code" data-i="1"><span class="ui-diff__ind">  </span><span class="k">return</span> changes;</span></div>
+                    <div class="ui-diff__ln"><i>124</i><i>124</i><span class="ui-diff__code" data-i="0">}</span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <h3>Fixes the toolchain under everything</h3>
+          <p>jsii kernel performance, Fn::ForEach diff support, QuickSight hotswap, and the document-loader MCP server. Small changes, all merged.</p>
+          <p class="case-facts"><a href="https://github.com/search?q=repo%3Aaws%2Fjsii+author%3Aawsmadi+type%3Apr&amp;type=pullrequests">4 of 4 merged in jsii</a> · <span class="nowrap">read 2026-12-01</span></p>
+          <p><a class="link" href="/work/cdk-toolchain/">See the case study</a></p>
+        </article>
+        <article class="card span-6">
+          <div class="panel panel--top" role="img" aria-label="A CI run on NixOS/nix that cross-builds the Windows components step by step">
+            <div class="stage">
+              <div class="at-rise fit" style="--fit-max: 420px; --ax: max(24px, 50% - 210px); --ay: 32px; --ay-sm: 10px">
+                <div class="ui ui-panel ui-pipe" data-ui="pipeline-board" aria-hidden="true">
+                  <div class="ui-pipe__head">
+                    <svg class="ui-icon ui-pipe__branch" viewBox="0 0 16 16" aria-hidden="true"><circle cx="4.5" cy="3.5" r="1.5"/><circle cx="4.5" cy="12.5" r="1.5"/><circle cx="11.5" cy="5" r="1.5"/><path d="M4.5 5v6M11.5 6.5c0 2.6-2.2 3.6-5.6 4.6"/></svg>
+                    <span class="ui-pipe__repo">NixOS/nix</span><i class="ui-pipe__slash">/</i><code class="ui-pipe__ref">master</code>
+                    <span class="ui-pipe__run">#4821</span>
+                    <span class="ui-spacer"></span>
+                    <span class="ui-pipe__total"><svg class="ui-icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8.5" r="5.5"/><path d="M8 5.5v3l2 1.25M6.5 1.75h3"/></svg><span data-pipe-total>12m 40s</span></span>
+                    <span class="ui-chip ui-chip--ink ui-chip--live ui-pipe__chip" data-pipe-chip data-done="Passed">Running</span>
+                  </div>
+                  <div class="ui-pipe__commit">
+                    <span class="ui-avatar" data-tone="4">MS</span>
+                    <span class="ui-pipe__msg">ci: cross-build all Windows components</span>
+                    <code class="ui-pipe__sha">e3f91c2</code>
+                    <button class="ui-btn ui-btn--ghost ui-btn--sm ui-pipe__btn" type="button" tabindex="-1" data-pipe-btn data-done="Re-run">Cancel</button>
+                  </div>
+                  <ol class="ui-pipe__steps">
+                    <li class="ui-pipe__step is-done" data-step="checkout"><span class="ui-pipe__ico"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-pipe__name"><span class="ui-pipe__tool" aria-hidden="true"><img data-icon="github" src="/assets/icons/github.svg" alt="" width="13" height="13" loading="lazy"></span><span class="ui-pipe__nm">Checkout</span></span><code class="ui-pipe__cmd">git fetch --depth 1</code><span class="ui-pipe__time" data-time>6s</span><span class="ui-pipe__bar"><i></i></span></li>
+                    <li class="ui-pipe__step is-done" data-step="eval"><span class="ui-pipe__ico"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-pipe__name"><span class="ui-pipe__tool" aria-hidden="true"><img data-icon="si:nixos" src="/assets/icons/nixos.svg" alt="" width="13" height="13" loading="lazy"></span><span class="ui-pipe__nm">Evaluate</span></span><code class="ui-pipe__cmd">nix flake check</code><span class="ui-pipe__time" data-time>48s</span><span class="ui-pipe__bar"><i></i></span></li>
+                    <li class="ui-pipe__step is-run" data-step="build" style="--k:0.6"><span class="ui-pipe__ico"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-pipe__name"><span class="ui-pipe__tool" aria-hidden="true"><img data-icon="si:nixos" src="/assets/icons/nixos.svg" alt="" width="13" height="13" loading="lazy"></span><span class="ui-pipe__nm">Cross-build</span></span><code class="ui-pipe__cmd">nix build .#nix-windows</code><span class="ui-pipe__time" data-time="9m 12s">6m 02s</span><span class="ui-pipe__bar"><i></i></span></li>
+                    <li class="ui-pipe__step" data-step="smoke"><span class="ui-pipe__ico"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-pipe__name"><span class="ui-pipe__tool" aria-hidden="true"><img data-icon="si:nixos" src="/assets/icons/nixos.svg" alt="" width="13" height="13" loading="lazy"></span><span class="ui-pipe__nm">Smoke test</span></span><code class="ui-pipe__cmd">nix run -- --version</code><span class="ui-pipe__time" data-time="54s">Queued</span><span class="ui-pipe__bar"><i></i></span></li>
+                  </ol>
+                  <div class="ui-pipe__log" aria-hidden="true">
+                    <span class="ui-pipe__line is-on" data-step="build"><b>$</b>nix build .#nix-windows</span>
+                    <span class="ui-pipe__line is-on" data-step="build">building mingwW64 libstore</span>
+                    <span class="ui-pipe__line is-on" data-step="build">Winsock init: WSAStartup ok</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <h3>Builds Nix where it never ran</h3>
+          <p>A minimal derivation builder, Winsock initialization, and CI that cross-builds every Windows component.</p>
+          <p class="case-facts"><a href="https://github.com/search?q=repo%3ANixOS%2Fnix+author%3Aawsmadi+type%3Apr&amp;type=pullrequests">23 pull requests</a> · <a href="https://github.com/search?q=repo%3ANixOS%2Fnix+author%3Aawsmadi+is%3Amerged&amp;type=pullrequests">11 merged</a> · <span class="nowrap">read 2026-12-01</span></p>
+          <p><a class="link" href="/work/nix-windows/">See the case study</a></p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="verification" aria-labelledby="verification-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="verification-h">Verification tooling for Lean 4</h2>
+      </div>
+      <div class="grid">
+        <article class="card span-6">
+          <div class="panel panel--top" role="img" aria-label="A terminal running the committed count script over all sixteen repository clones: 5,228 commits in automated-security-helper, 694 in the cloudformation-guard fork, 496 in turbo-lean, 83 in nix, 119 in the twelve smaller repositories, and 6,620 deduplicated by sha">
+            <div class="stage">
+              <div class="at-rise fit" style="--fit-max: 440px; --ax: max(24px, 50% - 220px); --ay: 23px; --ay-sm: 8px">
+                <!-- the finished run, row for row what tools/count.sh prints: one row per clone in
+                     REPOS order (the four named, then the twelve as one marked elision), then its two
+                     total lines; the counts are the proof page's, read 2026-12-01 -->
+                <div class="ui ui-panel ui-term" data-ui="terminal-run" aria-hidden="true">
+                  <div class="ui-term__head">
+                    <span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                    <span class="ui-term__title">awsmadi.github.io</span>
+                    <span class="ui-meta">zsh</span>
+                    <span class="ui-spacer"></span>
+                    <span class="ui-chip ui-chip--plain ui-term__branch"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="3.5" r="1.5"/><circle cx="5" cy="12.5" r="1.5"/><circle cx="11" cy="5.5" r="1.5"/><path d="M5 5v6M11 7c0 2.6-6 1.8-6 4"/></svg>main</span>
+                  </div>
+                  <div class="ui-term__screen" data-term-screen>
+                    <div class="ui-term__track" data-term-track>
+                      <div class="ui-term__ln ui-term__cmd"><span class="ui-term__cwd">~/<span class="ui-term__up">src/</span>site</span><span class="ui-term__sig">$</span><span class="ui-term__typed" data-term-cmd>bash tools/count.sh</span></div>
+                      <div class="ui-term__ln ui-term__log" data-term-out><span class="ui-term__path"><span class="term-org">awslabs/</span>automated-security-helper</span><span class="ui-term__t">5228</span></div>
+                      <div class="ui-term__ln ui-term__log" data-term-out><span class="ui-term__path"><span class="term-org">awsmadi/</span>cloudformation-guard</span><span class="ui-term__t">694</span></div>
+                      <div class="ui-term__ln ui-term__log is-lead" data-term-out><span class="ui-term__path"><span class="term-org">awsmadi/</span>turbo-lean</span><span class="ui-term__t">496</span></div>
+                      <div class="ui-term__ln ui-term__log" data-term-out><span class="ui-term__path"><span class="term-org">awsmadi/</span>nix</span><span class="ui-term__t">83</span></div>
+                      <div class="ui-term__ln ui-term__log" data-term-out><span class="ui-term__path">&hellip; 12 more repositories</span><span class="ui-term__t">119</span></div>
+                      <div class="ui-term__ln ui-term__gap" data-term-out aria-hidden="true"></div>
+                      <div class="ui-term__ln ui-term__sum" data-term-out><span class="ui-term__path">sum of per-repo counts</span><span class="ui-term__t">6620</span></div>
+                      <div class="ui-term__ln ui-term__sum" data-term-out><span class="ui-term__path">deduplicated by sha<span class="term-note"> (the number of record)</span></span><span class="ui-term__t">6620</span></div>
+                      <div class="ui-term__ln ui-term__cmd" data-term-next><span class="ui-term__cwd">~/<span class="ui-term__up">src/</span>site</span><span class="ui-term__sig">$</span><span class="ui-term__typed"></span><i class="ui-term__caret" aria-hidden="true"></i></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <h3>Builds and verifies Lean 4 at scale</h3>
+          <p>turbo-lean is distributed build, verification, and counterexample tooling for Lean 4. The 35 pull requests cover arm64 host defaults, per-worker memory budgets, and hermetic parallel suites; their commits sit in the public branches of the awsmadi/turbo-lean fork.</p>
+          <p class="case-facts"><a href="https://github.com/search?q=repo%3ATh0rgal%2Fturbo-lean+author%3Aawsmadi+type%3Apr&amp;type=pullrequests">35 pull requests</a> · <a href="https://github.com/search?q=repo%3ATh0rgal%2Fturbo-lean+author%3Aawsmadi+is%3Amerged&amp;type=pullrequests">4 merged</a> · <span class="nowrap">read 2026-12-07</span> · <a href="/proof/#method">496 commits in turbo-lean branches</a> · <span class="nowrap">read 2026-12-01</span></p>
+          <p><a class="link" href="https://github.com/Th0rgal/turbo-lean/pulls?q=is%3Apr+author%3Aawsmadi">See the pull requests</a></p>
+        </article>
+        <article class="card span-6">
+          <div class="panel panel--top" role="img" aria-label="A pull-request list on turbo-lean filtered to open: the proof-stack pull requests 606 and 608, and the host and target pull requests 617 and 620">
+            <div class="stage">
+              <div class="at-rise fit" style="--fit-max: 456px; --ax: max(24px, 50% - 228px); --ay: 19px; --ay-sm: 10px">
+                <!-- every row is a real pull request: number, title, state and opened date as GitHub shows them (read 2026-12-04) -->
+                <div class="ui ui-panel ui-win" data-ui="window" data-ui-opts='{"compact":true}' aria-hidden="true">
+                  <div class="ui-win__bar">
+                    <span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                    <span class="ui-win__crumb">turbo-lean <i>/</i> <b>pulls</b></span>
+                    <span class="ui-spacer"></span>
+                    <span class="ui-win__search" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg><span class="ui-win__ph">Search</span><span class="ui-kbd">/</span></span>
+                  </div>
+                  <div class="ui-win__body">
+                    <nav class="ui-win__side" aria-hidden="true">
+                      <span class="ui-win__nav is-on"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M2.5 9h3l1 1.5h3l1-1.5h3"/><path d="M2.5 9 4 3.5h8L13.5 9v3.5h-11z"/></svg>Pulls<em>32</em></span>
+                      <span class="ui-win__nav"><svg class="ui-icon" viewBox="0 0 16 16"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg>Merged<em>0</em></span>
+                      <span class="ui-win__label">State</span>
+                      <span class="ui-win__nav"><span class="ui-win__hash">#</span>open</span>
+                      <span class="ui-win__nav"><span class="ui-win__hash">#</span>closed</span>
+                    </nav>
+                    <div class="ui-win__main">
+                      <div class="ui-win__cols" aria-hidden="true"><span>Pull</span><span>Title</span><span>State</span><span>Opened</span></div>
+                      <ul class="ui-win__rows">
+                        <li class="ui-win__row"><span class="ui-avatar" data-tone="1">PR</span><span class="ui-win__who">#606</span><span class="ui-win__sub">proof-change soundness surface</span><span class="ui-win__st">Open</span><span class="ui-win__age">2026-12-03</span></li>
+                        <li class="ui-win__row"><span class="ui-avatar" data-tone="3">PR</span><span class="ui-win__who">#608</span><span class="ui-win__sub">RealLCNF proof stack</span><span class="ui-win__st">Open</span><span class="ui-win__age">2026-12-03</span></li>
+                        <li class="ui-win__row"><span class="ui-avatar" data-tone="4">PR</span><span class="ui-win__who">#617</span><span class="ui-win__sub">complete macOS host support</span><span class="ui-win__st">Open</span><span class="ui-win__age">2026-12-04</span></li>
+                        <li class="ui-win__row"><span class="ui-avatar" data-tone="2">PR</span><span class="ui-win__who">#620</span><span class="ui-win__sub">riscv64 linux target</span><span class="ui-win__st">Open</span><span class="ui-win__age">2026-12-04</span></li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <h3>A proof stack and new platforms in review</h3>
+          <p>Pull requests #606 and #608 rework the proof stack: a proof-change soundness surface and an environment-based RealLCNF proof stack. #617 and #620 add macOS host support and a riscv64 Linux target.</p>
+          <p class="case-facts"><a href="https://github.com/Th0rgal/turbo-lean/pull/606">#606, open</a> · <a href="https://github.com/Th0rgal/turbo-lean/pull/608">#608, open</a> · <a href="https://github.com/Th0rgal/turbo-lean/pull/617">#617, open</a> · <a href="https://github.com/Th0rgal/turbo-lean/pull/620">#620, open</a> · <span class="nowrap">read 2026-12-04</span></p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="agents" aria-labelledby="agents-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="agents-h">AI-agent tooling in 4 repositories</h2>
+      </div>
+      <div class="grid">
+        <article class="card span-6">
+          <div class="panel panel--top" role="img" aria-label="A reviewed Python diff in the document-loader MCP server: validate_file_path compares file size against a configurable limit instead of the hardcoded MAX_FILE_SIZE constant, with the suggestion applied">
+            <div class="stage">
+              <div class="at-rise fit" style="--fit-max: 540px; --ax: max(24px, 50% - 270px); --ay: 8px; --ay-sm: 10px">
+                <div class="ui ui-panel ui-diff" data-ui="diff-review" aria-hidden="true">
+                  <div class="ui-diff__head">
+                    <svg class="ui-icon ui-diff__fold" viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 6.25 3.5 3.5 3.5-3.5"/></svg>
+                    <span class="ui-diff__tool" aria-hidden="true"><img data-icon="python" src="/assets/icons/python.svg" alt="" width="13" height="13" loading="lazy"></span>
+                    <span class="ui-diff__repo">mcp</span><i class="ui-diff__slash" aria-hidden="true">/</i>
+                    <span class="ui-diff__path"><span class="ui-diff__dir">document-loader/</span><b>server.py</b></span>
+                    <span class="ui-spacer"></span>
+                    <span class="ui-diff__stat"><b class="is-add"><span class="ui-diff__was">+9</span><span class="ui-diff__now">+10</span></b><b class="is-del"><span class="ui-diff__was">&minus;2</span><span class="ui-diff__now">&minus;3</span></b><span class="ui-diff__bar" aria-hidden="true"><i class="is-add"></i><i class="is-add"></i><i class="is-add"></i><i class="is-del"></i><i class="is-del"></i></span></span>
+                  </div>
+                  <!-- the hunk header and lines quote awslabs/mcp PR #2586's server.py patch -->
+                  <div class="ui-diff__hunk"><span>@@ -144,10 +229,17 @@</span> <em class="ui-diff__sig">def validate_file_path(ctx: Context, file_path: str) -&gt; Optional<span>[</span>str<span>]</span>:</em></div>
+                  <div class="ui-diff__lines">
+                    <div class="ui-diff__ln is-add"><i></i><i>233</i><span class="ui-diff__code" data-i="2"><span class="ui-diff__ind">        </span>max_file_size = <span class="f">_get_max_file_size</span>()</span></div>
+                    <div class="ui-diff__ln"><i>148</i><i>234</i><span class="ui-diff__code" data-i="2"><span class="ui-diff__ind">        </span>file_size = path.<span class="f">stat</span>().st_size</span></div>
+                    <div class="ui-diff__ln is-target" data-diff-target><i>149</i><i>235</i><span class="ui-diff__code" data-i="2"><span class="ui-diff__ind">        </span><span class="k">if</span> file_size &gt; <mark class="ui-diff__w">MAX_FILE_SIZE</mark>:</span></div>
+                    <div class="ui-diff__sug" data-diff-sug><div class="ui-diff__ln is-add"><i></i><i>235</i><span class="ui-diff__code" data-i="2"><span class="ui-diff__ind">        </span><span class="k">if</span> file_size &gt; <mark class="ui-diff__w">max_file_size</mark>:</span></div></div>
+                    <div class="ui-diff__thread">
+                      <div class="ui-diff__by">
+                        <span class="ui-avatar" data-tone="4">aw</span>
+                        <span class="ui-diff__name">awsmadi</span>
+                        <span class="ui-diff__time">2m</span>
+                        <span class="ui-spacer"></span>
+                        <span class="ui-diff__act" data-diff-act>
+                          <button class="ui-btn ui-btn--sm ui-diff__apply" type="button" tabindex="-1" data-diff-apply><span class="ui-diff__lbl">Apply suggestion</span><i class="ui-diff__spin" aria-hidden="true"></i></button>
+                          <span class="ui-chip ui-diff__done"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 8.4 2.6 2.6L12 5.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Applied</span>
+                        </span>
+                      </div>
+                      <div class="ui-diff__msg">Users can set <code>MAX_FILE_SIZE_MB=100</code> (or any positive integer) in their MCP client config to raise or lower the limit.</div>
+                    </div>
+                    <div class="ui-diff__ln"><i>152</i><i>243</i><span class="ui-diff__code" data-i="2"><span class="ui-diff__ind">        </span><span class="n"># Check file extension</span></span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <h3>Extends the MCP servers agents use</h3>
+          <p>In awslabs/mcp, the document-loader server gained a configurable file-size limit and slide image extraction through soffice — merged. Streamable HTTP transport across the servers and an AgentCore browser server were proposed and closed.</p>
+          <p class="case-facts"><a href="https://github.com/search?q=repo%3Aawslabs%2Fmcp+author%3Aawsmadi+type%3Apr&amp;type=pullrequests">4 pull requests</a> · <a href="https://github.com/search?q=repo%3Aawslabs%2Fmcp+author%3Aawsmadi+is%3Amerged&amp;type=pullrequests">1 merged</a> · <span class="nowrap">read 2026-12-04</span></p>
+          <p><a class="link" href="https://github.com/awslabs/mcp/pulls?q=is%3Apr+author%3Aawsmadi">See the pull requests</a></p>
+        </article>
+        <article class="card span-6">
+          <div class="panel panel--top" role="img" aria-label="A pull-request list across chrome-devtools-mcp, code-index-mcp, and rig: pull requests #1241 (closed), #111 and #2387 (open)">
+            <div class="stage">
+              <div class="at-rise fit" style="--fit-max: 456px; --ax: max(24px, 50% - 228px); --ay: 45px; --ay-sm: 10px">
+                <!-- every row is a real pull request: repository, number, title, state and opened date as GitHub shows them (read 2026-12-04) -->
+                <div class="ui ui-panel ui-win" data-ui="window" data-ui-opts='{"compact":true}' aria-hidden="true">
+                  <div class="ui-win__bar">
+                    <span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                    <span class="ui-win__crumb">pulls <i>/</i> <b>author:awsmadi</b></span>
+                    <span class="ui-spacer"></span>
+                    <span class="ui-win__search" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg><span class="ui-win__ph">Search</span><span class="ui-kbd">/</span></span>
+                  </div>
+                  <div class="ui-win__body">
+                    <nav class="ui-win__side" aria-hidden="true">
+                      <span class="ui-win__nav is-on"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M2.5 9h3l1 1.5h3l1-1.5h3"/><path d="M2.5 9 4 3.5h8L13.5 9v3.5h-11z"/></svg>Pulls<em>3</em></span>
+                      <span class="ui-win__nav"><svg class="ui-icon" viewBox="0 0 16 16"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg>Merged<em>0</em></span>
+                      <span class="ui-win__label">State</span>
+                      <span class="ui-win__nav"><span class="ui-win__hash">#</span>open</span>
+                      <span class="ui-win__nav"><span class="ui-win__hash">#</span>closed</span>
+                    </nav>
+                    <div class="ui-win__main">
+                      <div class="ui-win__cols" aria-hidden="true"><span>Repository</span><span>Pull</span><span>State</span><span>Opened</span></div>
+                      <ul class="ui-win__rows">
+                        <li class="ui-win__row"><span class="ui-avatar" data-tone="1">CD</span><span class="ui-win__who">chrome-devtools-mcp</span><span class="ui-win__sub">dynamic session management</span><span class="ui-win__st">Closed</span><span class="ui-win__age">2026-03-25</span></li>
+                        <li class="ui-win__row"><span class="ui-avatar" data-tone="3">CI</span><span class="ui-win__who">code-index-mcp</span><span class="ui-win__sub">code-index-first agent skill</span><span class="ui-win__st">Open</span><span class="ui-win__age">2026-08-20</span></li>
+                        <li class="ui-win__row"><span class="ui-avatar" data-tone="4">RG</span><span class="ui-win__who">rig</span><span class="ui-win__sub">SigV4 request signing</span><span class="ui-win__st">Open</span><span class="ui-win__age">2026-08-19</span></li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <h3>Browser control, code search, and Rust agents</h3>
+          <p>Dynamic session management for multiple browser instances in chrome-devtools-mcp, a code-index-first agent skill in code-index-mcp, and SigV4 request signing for the Anthropic dialect in rig&rsquo;s Bedrock provider. One pull request each; chrome-devtools-mcp has since turned off pull requests, so its link goes to the four commits in the awsmadi fork.</p>
+          <p class="case-facts"><a href="https://github.com/ChromeDevTools/chrome-devtools-mcp/compare/main...awsmadi:chrome-devtools-mcp:main">4 commits in the awsmadi fork</a> · <a href="https://github.com/johnhuang316/code-index-mcp/pull/111">#111, open</a> · <a href="https://github.com/0xPlaygrounds/rig/pull/2387">#2387, open</a> · <span class="nowrap">read 2026-12-07</span></p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="smaller" aria-labelledby="smaller-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="smaller-h">4 more repositories, in 8 pull requests</h2>
+      </div>
+      <div class="grid grid--top">
+        <ul class="rows span-5">
+          <li>
+            <span class="rows__name"><a class="link" href="https://github.com/search?q=repo%3Aaws-cloudformation%2Faws-guard-rules-registry+author%3Aawsmadi+type%3Apr&amp;type=pullrequests">aws-guard-rules-registry</a><span class="els-desc"> &mdash; rule packs whose tests asserted nothing</span></span>
+            <span class="rows__value">5 pull requests <span class="muted">· read <span class="nwd">2026-12-01</span></span></span>
+          </li>
+          <li>
+            <span class="rows__name"><a class="link" href="https://github.com/mondoohq/skillcheck/pull/65">skillcheck</a><span class="els-desc"> &mdash; scans a machine for malicious agent skills</span></span>
+            <span class="rows__value">#65, open <span class="muted">· read <span class="nwd">2026-12-04</span></span></span>
+          </li>
+          <li>
+            <span class="rows__name"><a class="link" href="https://github.com/sqlalchemy-redshift/sqlalchemy-redshift/pull/327">sqlalchemy-redshift</a><span class="els-desc"> &mdash; the Amazon Redshift dialect for SQLAlchemy</span></span>
+            <span class="rows__value">#327, closed <span class="muted">· read <span class="nwd">2026-12-04</span></span></span>
+          </li>
+          <li>
+            <span class="rows__name"><a class="link" href="https://github.com/nix-windows/nix-windows-demo/pulls?q=is%3Apr+author%3Aawsmadi">nix-windows-demo</a><span class="els-desc"> &mdash; the demo repository beside the Nix port</span></span>
+            <span class="rows__value">one PR, open <span class="muted">· read <span class="nwd">2026-12-04</span></span></span>
+          </li>
+        </ul>
+        <div class="frame span-6 start-7" data-visual role="img" aria-label="The languages and the platform this work ships in: Python, Nix, and GitHub">
+          <div class="ic-dark els-marks" aria-hidden="true">
+            <div class="els-marks__row">
+              <span class="ic-tile ic-tile--56"><img class="ic" data-icon="python" src="/assets/icons/python.svg" alt="" width="34" height="34" loading="lazy"></span>
+              <span class="ic-tile ic-tile--56"><img class="ic" data-icon="si:nixos" src="/assets/icons/nixos.svg" alt="" width="34" height="30" loading="lazy"></span>
+              <span class="ic-tile ic-tile--56"><img class="ic ic-ink" data-icon="github" src="/assets/icons/github.svg" alt="" width="34" height="33" loading="lazy"></span>
+            </div>
+            <p class="t-small muted">Python · Nix · GitHub</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer closing" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--type">
+      <div class="section-head"><h2 id="close-h">Start with the harness.</h2></div>
+      <a class="btn btn--primary btn--xl btn--wide" href="/work/automated-security-helper/">See automated-security-helper<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <a class="footer__mark" href="/"><span class="mark mark--initial" aria-hidden="true">a</span>awsmadi</a>
+          <p class="footer__lede">Systems architecture in public open source.</p>
+        </div>
+        <div class="span-2 start-9 footer__col"><h3>Work</h3><ul>
+          <li><a href="/work/automated-security-helper/">automated-security-helper</a></li>
+          <li><a href="/work/cloudformation-guard/">cloudformation-guard</a></li>
+          <li><a href="/work/cdk-toolchain/">CDK toolchain</a></li>
+          <li><a href="/work/nix-windows/">Nix on Windows</a></li>
+          <li><a href="/work/#verification">Verification tooling</a></li>
+          <li><a href="/work/#agents">AI-agent tooling</a></li>
+        </ul></div>
+        <div class="span-2 footer__col"><h3>Site</h3><ul>
+          <li><a href="/proof/">Proof</a></li>
+          <li><a href="/method/">Method</a></li>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/llms.txt">llms.txt</a></li>
+        </ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>awsmadi · &copy; 2026 Madison Hope Steiner · All opinions are my own.</span>
+        <span>A static site. No trackers, no cookies.</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script type="module" src="/assets/system.js"></script>
+<script type="module" src="/assets/nav-modal.js"></script>
+<script type="module" src="/assets/motion/motion.js"></script>
+<script type="module" src="/assets/layout/layout.js"></script>
+</body>
+</html>

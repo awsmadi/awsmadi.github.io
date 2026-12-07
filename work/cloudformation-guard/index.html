@@ -1,0 +1,633 @@
+<!doctype html>
+<html lang="en" data-type="software" data-radius="sharp" data-ground="sky" data-buttons="solid" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>cloudformation-guard · Madison Hope Steiner (awsmadi)</title>
+<meta name="description" content="Evaluator correctness in AWS CloudFormation Guard: the bug class where a rule reports compliance for input it should reject. 22 PRs; 694 commits across the guard fork.">
+<meta name="author" content="Madison Hope Steiner">
+<meta name="site-kind" content="software">
+<meta name="page-type" content="software">
+<link rel="canonical" href="https://awsmadi.github.io/work/cloudformation-guard/">
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="cloudformation-guard · Madison Hope Steiner (awsmadi)">
+<meta property="og:description" content="Evaluator correctness in AWS CloudFormation Guard: the bug class where a rule reports compliance for input it should reject. 22 PRs; 694 commits across the guard fork.">
+<meta property="og:url" content="https://awsmadi.github.io/work/cloudformation-guard/">
+<meta property="og:site_name" content="awsmadi">
+<meta property="og:image" content="https://awsmadi.github.io/share.jpg">
+<meta property="og:image:width" content="1440">
+<meta property="og:image:height" content="900">
+<meta property="og:image:alt" content="Madison Hope Steiner — awsmadi. Systems architect, CISSP. Public open source.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="cloudformation-guard · Madison Hope Steiner (awsmadi)">
+<meta name="twitter:description" content="Evaluator correctness in AWS CloudFormation Guard: the bug class where a rule reports compliance for input it should reject. 22 PRs; 694 commits across the guard fork.">
+<meta name="twitter:image" content="https://awsmadi.github.io/share.jpg">
+<meta name="twitter:image:alt" content="Madison Hope Steiner — awsmadi. Systems architect, CISSP. Public open source.">
+
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="sitemap" href="/sitemap.xml" type="application/xml">
+<meta name="theme-color" content="#101317">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://awsmadi.github.io/work/cloudformation-guard/#page",
+      "url": "https://awsmadi.github.io/work/cloudformation-guard/",
+      "name": "cloudformation-guard · Madison Hope Steiner (awsmadi)",
+      "dateModified": "2026-12-07",
+      "isPartOf": { "@id": "https://awsmadi.github.io/#site" },
+      "about": [
+        { "@id": "https://awsmadi.github.io/#person" },
+        { "@type": "SoftwareSourceCode", "name": "cloudformation-guard", "codeRepository": "https://github.com/aws-cloudformation/cloudformation-guard" },
+        { "@type": "SoftwareSourceCode", "name": "aws-guard-rules-registry", "codeRepository": "https://github.com/aws-cloudformation/aws-guard-rules-registry" }
+      ],
+      "breadcrumb": { "@id": "https://awsmadi.github.io/work/cloudformation-guard/#breadcrumb" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://awsmadi.github.io/work/cloudformation-guard/#breadcrumb",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://awsmadi.github.io/" },
+        { "@type": "ListItem", "position": 2, "name": "Work", "item": "https://awsmadi.github.io/work/" },
+        { "@type": "ListItem", "position": 3, "name": "cloudformation-guard", "item": "https://awsmadi.github.io/work/cloudformation-guard/" }
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://awsmadi.github.io/#site",
+      "url": "https://awsmadi.github.io/",
+      "name": "awsmadi",
+      "alternateName": "Madison Hope Steiner",
+      "description": "Systems architect (CISSP) working in public open source: security tooling (automated-security-helper), policy as code (cloudformation-guard, aws-guard-rules-registry), infrastructure as code (jsii and the CDK toolchain), build systems (the Nix Windows port), verification tooling (turbo-lean), and AI-agent tooling (MCP servers).",
+      "author": { "@id": "https://awsmadi.github.io/#person" },
+      "publisher": { "@id": "https://awsmadi.github.io/#person" }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://awsmadi.github.io/#person",
+      "name": "Madison Hope Steiner",
+      "alternateName": ["awsmadi", "mh0pe"],
+      "url": "https://awsmadi.github.io/",
+      "description": "Systems architect (CISSP) working in public open source: security tooling (automated-security-helper), policy as code (cloudformation-guard, aws-guard-rules-registry), infrastructure as code (jsii and the CDK toolchain), build systems (the Nix Windows port), verification tooling (turbo-lean), and AI-agent tooling (MCP servers).",
+      "jobTitle": "Systems Architect",
+      "hasCredential": {
+        "@type": "EducationalOccupationalCredential",
+        "name": "CISSP",
+        "credentialCategory": "certification"
+      },
+      "knowsAbout": [
+        "systems architecture",
+        "security tooling",
+        "policy as code",
+        "infrastructure as code",
+        "build systems",
+        "verification tooling",
+        "AI-agent tooling",
+        "AWS CloudFormation",
+        "AWS CDK",
+        "jsii",
+        "Nix",
+        "Lean 4",
+        "Model Context Protocol",
+        "Rust",
+        "Python",
+        "TypeScript"
+      ],
+      "sameAs": [
+        "https://github.com/awsmadi",
+        "https://mh0pe.github.io/",
+        "https://github.com/mh0pe",
+        "https://www.linkedin.com/in/madisonhsteiner",
+        "https://www.credly.com/users/madisonhsteiner",
+        "https://www.codementor.io/@madisonsteiner",
+        "https://dev.to/mh0pe",
+        "https://hashnode.com/@mh0pe",
+        "https://hackernoon.com/u/mh0pe",
+        "https://daily.dev/mh0pe"
+      ]
+    }
+  ]
+}
+</script>
+
+<link rel="preload" href="/assets/fonts/fraunces-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/figtree-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/jetbrains-mono-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* self-hosted latin subsets of the dealt pairing; no third-party request */
+@font-face {
+  font-family: "Fraunces";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("/assets/fonts/fraunces-latin-var.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Figtree";
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url("/assets/fonts/figtree-latin-var.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-weight: 400 500;
+  font-display: swap;
+  src: url("/assets/fonts/jetbrains-mono-latin-var.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+</style>
+<link rel="stylesheet" href="/assets/system.css">
+<link rel="stylesheet" href="/assets/ui/cards.css">
+<link rel="stylesheet" href="/assets/motion/motion.css">
+<link rel="stylesheet" href="/assets/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="/assets/layout/layout.css">
+<link rel="stylesheet" href="/assets/icons/icon.css">
+<style>
+:root {
+  --p-bg: #101317; --p-surface: #171b21; --p-ink: #e9ecf1; --p-muted: #9ba5b1;
+  --p-accent: #e3a84e; --p-accent-ink: #101317; --p-action: #e3a84e; --p-action-ink: #101317;
+  --p-inv-bg: #e9ecf1; --p-inv-surface: #d8dbe0; --p-inv-ink: #101317; --p-inv-muted: #595c61;
+  --p-inv-accent: #101317; --p-inv-accent-ink: #e9ecf1; --p-inv-action: #101317; --p-inv-action-ink: #e9ecf1;
+  --font-display: "Fraunces", Georgia, serif;
+  --font-text: "Figtree", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 400;
+  --display-tracking: -0.02em;
+  --display-tracking-xl: -0.028em;
+  --display-axes: 'SOFT' 30, 'WONK' 0;
+}
+</style>
+<link rel="stylesheet" href="/assets/ui/base.css">
+<link rel="stylesheet" href="/assets/ui/notify/fragment.css">
+<link rel="stylesheet" href="/assets/ui/code/fragment.css">
+<link rel="stylesheet" href="/assets/ui/diff-review/fragment.css">
+<link rel="stylesheet" href="/assets/ui/window/fragment.css">
+<link rel="stylesheet" href="/site.css">
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script src="/assets/backgrounds/backgrounds.js"></script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="/assets/moments/moments.js">
+<link rel="modulepreload" href="/assets/moments/lib.js">
+<link rel="modulepreload" href="/assets/moments/word-highlight/moment.js">
+<style>
+/* page CSS: inside visuals only, plus the card groups' --p-h */
+/* the split's lit frame: the sky ground with one soft light and a fine grain (the landing's art) */
+.hero__art { background:
+    radial-gradient(70% 60% at 18% 12%, color-mix(in oklab, var(--ground-surface) 80%, white), transparent 70%),
+    radial-gradient(60% 50% at 90% 100%, color-mix(in oklab, var(--ground-bg) 80%, var(--ground-accent)), transparent 70%),
+    var(--ground-bg); }
+.hero__art::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .22; mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .3 0 0 0 0 .3 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+/* the rule file keeps its content clear of the frame's right cut, and shrinks with its piece
+   (the kit's code window is otherwise a fixed 440px) */
+.hero__art > .ly-piece--main { padding-right: var(--ly-cut-room); }
+.hero__art .ui-code { width: auto; max-width: 440px; }
+/* the verdict card holds the long property name: room to wrap, never a spill onto the lit ground */
+.hero__art > .ly-float { left: var(--s-6); bottom: var(--s-6); z-index: 2; width: min(340px, calc(100% - 2 * var(--s-6))); }
+/* break-word + the <wbr> after "Properties." wrap the rule's long path at the dot, never
+   mid-word ("…Configuratio / n" read as a typo under overflow-wrap: anywhere) */
+.hero__art .ly-float__title { overflow-wrap: break-word; }
+/* at desktop the verdict card runs most of the panel's width, so the lower-right quadrant
+   carries the toast instead of sitting empty beside it (the panel read one-sided at 340px) */
+@media (min-width: 1024px) {
+  .hero__art > .ly-float { width: min(500px, calc(100% - 2 * var(--s-6))); }
+}
+@media (max-width: 1023px) {
+  .hero__art { --ly-cut: 0px; }
+  .hero__art > .ly-piece--main { padding-right: 0; }
+  .hero__art > .ly-float { left: var(--s-4); bottom: var(--s-4); }
+}
+@media (max-width: 639px) {
+  .hero__art { --ly-cut: 0px; }
+  .hero__art > .ly-piece--main { padding-right: 0; }
+  .hero__art .ui-code__tabs .ui-chip { display: none; }
+  .hero__art .ui-code__tabs .ui-code__tab:not(.is-on) { display: none; }
+  /* with the r6 proof line one receipt shorter, the code card's hint row ends 16px past the
+     one-screen line at 390 (hero-screen, measured twice): the phone art already drops the tab
+     chip, the hint row goes the same way, and the verdict float keeps "template.yaml — FAIL"
+     in view on the phone */
+  .hero__art .ui-code__hint { display: none; }
+  /* the phone hero keeps the long h1 inside its screen: words a touch higher, a short foot,
+     and the rule window closer to the proof line (the nix and ash pages' phone-hero shape) */
+  .hero--split { --hgap: 14px; --hpadb: 8px; }
+  .hero__art { margin-top: var(--s-4); }
+  #registry .ui-win__bar .ui-chip { display: none; }
+  /* the record's statement line plus four single-file stats overran the phone screen:
+     the stats pair up two per row, an even 2x2 with no empty half-column, and the band fits 844 again */
+  #record .grid--top > .span-6 { grid-column: span 6; }
+  #record .grid--top { row-gap: var(--s-5); }
+  /* the rule file's longest line ended exactly on the pane's content edge at 390 (the card
+     shrink-wraps its longest line, so the line always touched the padding edge): the card takes
+     the piece's full width again and the mono steps down one size, which together give the
+     longest line 24px of air inside the right edge without moving the 20px line grid */
+  .hero__art .ui-code { width: calc(100% - var(--s-4)); }
+  .hero__art .ui-code__pre { font-size: 12px; }
+  /* the reviewed diff's removed line wrapped onto a hanging continuation at 390 (the kit's narrow
+     mode): the card takes 8px side insets instead of 16 and the code cell gives back 4px of right
+     padding, so every diff row holds one line at the kit's 11px */
+  #class .at-corner { --ax-sm: 8px; }
+  #class .ui-diff__code { padding-right: 4px; }
+}
+/* the proof line reads against the dark ground: a step past muted toward ink (the cases' receipt-row tone) */
+.hero__proof { font-size: var(--t-small); color: color-mix(in oklab, var(--muted) 35%, var(--ink)); }
+/* in body copy the links' 44px tap boxes inflated their lines to 44 against the paragraph's 19,
+   and the underline drew adrift in the opened gaps (r6, both lanes, both widths): in-paragraph
+   links go inline. The kit draws the underline at the padding box's bottom edge, so 12px of bottom
+   padding put it under the next line's text: the tap height is 13px of top padding over the kit's
+   2px bottom (the landing's and the method page's treatment), and a transparent hit area 5px past
+   the box makes up the rest */
+#class p a.link, #open p a.link, #registry p a.link { display: inline; min-height: 0; padding-top: 13px; padding-bottom: 2px; position: relative; }
+#class p a.link::after, #open p a.link::after, #registry p a.link::after { display: inline; }
+#class p a.link::before, #open p a.link::before, #registry p a.link::before { content: ""; position: absolute; top: -5px; bottom: -5px; left: 0; right: 0; }
+/* the phone hero heading sat 14px under the fixed bar while every other section clears it by
+   40-110 (r6): the hero takes one step more head (section.hero: the kit's own selector wins
+   over a bare class here) */
+@media (max-width: 639px) {
+  section.hero { padding-top: 88px; }
+  /* the 18 the head gained come back out of the stack (art 16->6, proof 24->16), so the hero
+     stays exactly one screen and the next section keeps its boundary (8/18 left the code card
+     4px over the screen edge: guard9 hero-screen on its closing brace) */
+  .hero__art { margin-top: 6px; }
+  .hero__proof { margin-top: 16px; }
+}
+/* the close heading enters the screen only after the record's last figure has left it, on a desktop
+   and a phone alike (the record's statement line pushed its figures nearer the close) */
+#contact .closing__cta { margin-top: var(--s-8); }
+/* the close keeps the kit's full-width button: a fit-content width tripped the footer's
+   empty-area ceiling at 1440 */
+/* the figures take a clear group gap under the statement line (it sat 20px over the numerals
+   while ~300px trailed under the link) */
+#record .grid--top { margin-top: var(--s-7); }
+/* the three case panels: one height for the page's split visuals */
+#class .panel, #open .panel, #registry .panel { --p-h: 520px; }
+/* the open-case code window shrinks with its slot (the kit's fixed 440px otherwise overflows a phone panel) */
+#open .ui-code { width: auto; max-width: 440px; }
+@media (max-width: 1023px) { #class .panel, #open .panel, #registry .panel { --p-h: 480px; } }
+@media (max-width: 639px) { #class .panel, #open .panel, #registry .panel { --p-h: 300px; } }
+/* the record's method line under the tiles; the figures are 44px targets on a phone */
+#record .record-note { margin-top: var(--s-6); max-width: 68ch; }
+/* on desktop the four figures share one row across the grid (the siblings' record shape; as a
+   2x2 the stat columns left a ~380px hole mid-band). The band keeps its top-pinned heading:
+   centring the content (tried 2026-12-03) put the record and close headings on one screen at
+   4.4% of scroll positions (SR-5 caps 3%) */
+@media (min-width: 1024px) {
+  #record .grid--top > .span-6 { grid-column: span 3; }
+}
+#record .t-stat a { display: inline-flex; align-items: center; justify-content: flex-start; min-height: 44px; min-width: 44px; }
+/* the open rows' links are 44px targets on a phone */
+#open .rows__name a, #open .rows__value a { display: inline-flex; align-items: center; min-height: 44px; }
+#open .rows__value { white-space: nowrap; }
+/* Fraunces' descenders need room under the close heading's line box */
+#contact .section-head h2 { padding-bottom: 0.12em; }
+/* no phone action bar on this site: the nav button moves into the open sheet, as it would with one */
+@media (max-width: 639px) {
+  .nav:not(.is-open) .nav__actions { display: none; }
+  .nav:not(.is-open) .nav__actions + .nav__toggle { margin-left: auto; }
+  /* the footer wordmark's initial tile put the text 21px off the page margin at 390 (the tile
+     itself sat on it); on a phone the word alone carries the mark and starts on the line */
+  .footer__mark .mark { display: none; }
+  /* the footer's link columns sit two abreast on a phone: the kit's 6/6 halves wrap the longest
+     repository name mid-token, so Work takes 7 and Site 5, the siblings' split */
+  #contact .footer__col { grid-column: span 5; }
+  #contact .footer__col.start-9 { grid-column: span 7; }
+  /* the two category rows make the Work column six 44px rows against Site's four and push the
+     one-screen footer 8-79px past its screen multiple at 390: the footer's own phone gaps
+     return the height (proof/method's phone values where they set one, the rest one or two
+     steps down the 4/8 scale); the landing's two-screen g2m footer is left as it is */
+  #contact:not(.g2m) > .wrap { row-gap: var(--s-6); }
+  #contact:not(.g2m) .closing__cta { gap: var(--s-4); }
+  #contact:not(.g2m) .closing__links { gap: var(--s-4); }
+  #contact:not(.g2m) .closing__links > .grid { row-gap: var(--s-4); }
+  #contact:not(.g2m) .footer__col h3 { margin-bottom: var(--s-2); }
+  #contact:not(.g2m) .closing__links .stack-4 > * + * { margin-top: var(--s-2); }
+  #contact:not(.g2m) .footer__legal { padding-top: var(--s-3); gap: var(--s-2) var(--s-6); }
+}
+/* Windows High Contrast: the surfaces whose separation is background fill alone get a
+   CanvasText hairline. The link underline is site-wide and lives in /site.css. */
+@media (forced-colors: active) {
+  .card, .panel, .frame, .ly-float, .ui-chip, .ic-tile { border: 1px solid CanvasText; }
+}
+</style>
+</head>
+<body class="bg-topglow">
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="nav__logo" href="/"><span class="mark mark--initial" aria-hidden="true">a</span>awsmadi</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item">
+        <a class="nav__link" href="/work/" aria-current="page">Work <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav__menu">
+          <div class="wrap grid">
+            <div class="menu-col span-3">
+              <p class="t-label">AWS projects</p>
+              <a href="/work/automated-security-helper/">automated-security-helper<span>One CLI for a suite of scanners</span></a>
+              <a href="/work/cloudformation-guard/">cloudformation-guard<span>Hunts evaluator bugs</span></a>
+            </div>
+            <div class="menu-col span-3">
+              <p class="t-label">Toolchain and ports</p>
+              <a href="/work/cdk-toolchain/">CDK toolchain<span>jsii, diff and hotswap fixes</span></a>
+              <a href="/work/nix-windows/">Nix on Windows<span>The Windows port of Nix</span></a>
+            </div>
+            <div class="menu-col span-3">
+              <p class="t-label">Verification and agents</p>
+              <a href="/work/#verification">Verification tooling<span>turbo-lean, for Lean 4</span></a>
+              <a href="/work/#agents">AI-agent tooling<span>MCP servers and agents</span></a>
+            </div>
+            <a class="menu-card span-3 start-10" href="/work/automated-security-helper/">
+              <div class="panel">
+                <div class="stage stage--fade-br">
+                  <div class="at-corner" style="--ax: 20px; --ay: 24px">
+                    <div class="ui ui-notify" data-ui="notify" aria-hidden="true">
+                      <ul class="ui-notify__list" data-notify-list>
+                        <li class="ui-note"><span class="ui-note__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M8 2.5v7M5 6.5l3 3 3-3"/></svg></span><span class="ui-note__text"><span class="ui-note__title">Digest 9c41f2 broken<time datetime="2026-12-01">now</time></span><span class="ui-note__body">The code S-104 excused has changed</span></span></li>
+                        <li class="ui-note"><span class="ui-note__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg></span><span class="ui-note__text"><span class="ui-note__title">Suppression S-104 expired<time datetime="2026-12-01">now</time></span><span class="ui-note__body">The finding returns to the report</span></span></li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <span class="t-card">From PR #1237</span>
+              <span class="t-small muted">A suppression dies with the code it excused</span>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="nav__item"><a class="nav__link" href="/proof/">Proof</a></div>
+      <div class="nav__item"><a class="nav__link" href="/method/">Method</a></div>
+      <div class="nav__item"><a class="nav__link" href="/#elsewhere">Elsewhere</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary" rel="me" href="https://github.com/awsmadi">Open GitHub profile</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero hero--split" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text grid hero__grid">
+      <div class="hero__text span-5">
+        <h1 id="hero-h">The open-source policy engine that must not lie.</h1>
+        <p class="hero__lead">cloudformation-guard validates CloudFormation, Kubernetes, and Terraform against rules written in its own policy DSL. A rule that reports compliance for input it should reject is worse than no rule — that bug class is my beat.</p>
+        <div class="btn-row">
+          <a class="btn btn--primary" href="https://github.com/aws-cloudformation/cloudformation-guard">Open the repository<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+          <a class="btn btn--secondary" href="https://github.com/search?q=repo%3Aaws-cloudformation%2Fcloudformation-guard+author%3Aawsmadi+is%3Amerged&amp;type=pullrequests">See the merged PRs</a>
+        </div>
+        <p class="hero__proof">22 pull requests across guard and its rules registry; 694 commits across the guard fork. Read 2026-12-01.</p>
+      </div>
+      <div class="hero__art span-6 start-7" role="img" aria-label="A guard rule named s3_private beside its verdict: template.yaml fails because PublicAccessBlockConfiguration is missing, and the failing run exits 19">
+        <div class="ly-piece ly-piece--main ui ui-panel ui-code" data-ui="code" aria-hidden="true">
+          <div class="ui-code__tabs">
+            <span class="ui-code__tab is-on"><i class="ui-code__lang">GD</i>s3_private.guard</span>
+            <span class="ui-code__tab"><i class="ui-code__lang">YML</i>template.yaml</span>
+            <span class="ui-spacer"></span>
+            <span class="ui-chip ui-chip--plain ui-code__chip" data-code-chip>1 FAIL</span>
+          </div>
+          <pre class="ui-code__pre"><code><span class="ui-code__ln" data-n="1"><span class="k">rule</span> <span class="f">s3_private</span> {</span>
+<span class="ui-code__ln" data-n="2">  Resources.*[</span>
+<span class="ui-code__ln" data-n="3">    Type == <span class="n">"AWS::S3::Bucket"</span></span>
+<span class="ui-code__ln" data-n="4">  ].Properties</span>
+<span class="ui-code__ln is-mark" data-n="5" data-note="Missing in template.yaml">    .PublicAccessBlockConfiguration</span>
+<span class="ui-code__ln" data-n="6">      <span class="k">exists</span></span>
+<span class="ui-code__ln" data-n="7">}</span></code></pre>
+          <div class="ui-code__hint" data-code-hint><span class="ui-dot"></span><span data-code-text>template.yaml — FAIL</span></div>
+        </div>
+        <div class="ly-piece ly-float" aria-hidden="true">
+          <div class="ly-float__row"><span class="ly-live">template.yaml</span><span>FAIL</span></div>
+          <div class="ly-float__title">s3_private: Properties.<wbr>PublicAccessBlockConfiguration missing</div>
+          <div class="ly-float__row"><span>exit 19 — the template fails the rules</span></div>
+        </div>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="section" id="class" style="--h: 1" aria-labelledby="class-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-5">
+          <div class="section-head">
+            <h2 id="class-h">The evaluator bug class. <span class="muted">3 merged fixes.</span></h2>
+          </div>
+          <p>An evaluator bug rarely crashes. It returns PASS for a template a rule should have rejected, and the pipeline waves the deploy through. Merged work: evaluator and reporter defects that reported compliance — or nothing at all — for input they should reject (<a class="link" href="https://github.com/aws-cloudformation/cloudformation-guard/pull/717">#717</a>), regex_replace discarding the text its pattern did not match (<a class="link" href="https://github.com/aws-cloudformation/cloudformation-guard/pull/749">#749</a>), and test suites pairing with the wrong rules file (<a class="link" href="https://github.com/aws-cloudformation/cloudformation-guard/pull/750">#750</a>).</p>
+        </div>
+        <div class="panel span-6 start-7" role="img" aria-label="A reviewed Rust diff in cloudformation-guard: regex_replace keeps the text its pattern did not match, with the suggestion applied">
+          <div class="stage stage--fade-b">
+            <div class="at-corner fit" style="--fit-max: 480px; --ax: 32px; --ay: max(24px, 50% - 174px)" data-ui-loop>
+              <div class="ui ui-panel ui-diff" data-ui="diff-review" aria-hidden="true">
+                <div class="ui-diff__head">
+                  <svg class="ui-icon ui-diff__fold" viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 6.25 3.5 3.5 3.5-3.5"/></svg>
+                  <span class="ui-diff__tool" aria-hidden="true"><img data-icon="rust" src="/assets/icons/rust.svg" alt="" width="13" height="13" loading="lazy"></span>
+                  <span class="ui-diff__repo">cloudformation-guard</span><i class="ui-diff__slash" aria-hidden="true">/</i>
+                  <span class="ui-diff__path"><span class="ui-diff__dir">functions/</span><b>strings.rs</b></span>
+                  <span class="ui-spacer"></span>
+                  <span class="ui-diff__stat"><b class="is-add"><span class="ui-diff__was">+1</span><span class="ui-diff__now">+2</span></b><b class="is-del"><span class="ui-diff__was">&minus;1</span><span class="ui-diff__now">&minus;2</span></b><span class="ui-diff__bar" aria-hidden="true"><i class="is-add"></i><i class="is-add"></i><i class="is-del"></i><i class="is-del"></i></span></span>
+                </div>
+                <div class="ui-diff__hunk"><span>@@ -141,7 +141,7 @@</span> <em class="ui-diff__sig">fn regex_replace(input, pat, rep) {</em></div>
+                <div class="ui-diff__lines">
+                  <div class="ui-diff__ln"><i>141</i><i>141</i><span class="ui-diff__code" data-i="1"><span class="ui-diff__ind">  </span><span class="k">let</span> re = <span class="f">Regex::new</span>(pat)?;</span></div>
+                  <div class="ui-diff__ln is-del"><i>142</i><i></i><span class="ui-diff__code" data-i="1"><span class="ui-diff__ind">  </span><span class="k">let</span> out = <mark class="ui-diff__w">only_matches(re, input, rep)</mark>;</span></div>
+                  <div class="ui-diff__ln is-add"><i></i><i>142</i><span class="ui-diff__code" data-i="1"><span class="ui-diff__ind">  </span><span class="k">let</span> out = <mark class="ui-diff__w">re.replace_all(input, rep)</mark>;</span></div>
+                  <div class="ui-diff__ln is-target" data-diff-target><i>143</i><i>143</i><span class="ui-diff__code" data-i="1"><span class="ui-diff__ind">  </span><span class="k">return</span> <span class="f">Ok</span>(<mark class="ui-diff__w">out.to_string()</mark>);</span></div>
+                  <div class="ui-diff__sug" data-diff-sug><div class="ui-diff__ln is-add"><i></i><i>143</i><span class="ui-diff__code" data-i="1"><span class="ui-diff__ind">  </span><span class="k">return</span> <span class="f">Ok</span>(<mark class="ui-diff__w">out.into_owned()</mark>);</span></div></div>
+                  <div class="ui-diff__thread">
+                    <div class="ui-diff__by">
+                      <span class="ui-avatar" data-tone="4">MS</span>
+                      <span class="ui-diff__name">Madison Steiner</span>
+                      <span class="ui-diff__time">2m</span>
+                      <span class="ui-spacer"></span>
+                      <span class="ui-diff__act" data-diff-act>
+                        <button class="ui-btn ui-btn--sm ui-diff__apply" type="button" tabindex="-1" data-diff-apply><span class="ui-diff__lbl">Apply suggestion</span><i class="ui-diff__spin" aria-hidden="true"></i></button>
+                        <span class="ui-chip ui-diff__done"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 8.4 2.6 2.6L12 5.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Applied</span>
+                      </span>
+                    </div>
+                    <div class="ui-diff__msg">into_owned moves the Cow's owned result out; to_string copies it a second time.</div>
+                  </div>
+                  <div class="ui-diff__ln"><i>144</i><i>144</i><span class="ui-diff__code" data-i="0">}</span></div>
+                  <div class="ui-diff__ln"><i>145</i><i>145</i><span class="ui-diff__code" data-i="0"></span></div>
+                  <!-- brackets split into spans: the kit's placeholder scan reads [word] as a template slot -->
+                  <div class="ui-diff__ln"><i>146</i><i>146</i><span class="ui-diff__code" data-i="0"><span class="c">#<span>[</span>cfg(test)<span>]</span></span></span></div>
+                  <div class="ui-diff__ln"><i>147</i><i>147</i><span class="ui-diff__code" data-i="0"><span class="k">mod</span> tests {</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="open" style="--h: 1" aria-labelledby="open-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-5">
+          <div class="section-head">
+            <h2 id="open-h">Found and filed</h2>
+          </div>
+          <ul class="rows">
+            <li>
+              <span class="rows__name"><a href="https://github.com/aws-cloudformation/cloudformation-guard/pull/747">A range inside a list literal is compared, not evaluated — a denylist admits every value</a></span>
+              <span class="rows__value">#747 · <span class="muted">open</span></span>
+            </li>
+            <li>
+              <span class="rows__name"><a href="https://github.com/aws-cloudformation/cloudformation-guard/pull/748">A non-finite float compares unequal to itself, so two identical fields satisfy !=</a></span>
+              <span class="rows__value">#748 · <span class="muted">open</span></span>
+            </li>
+            <li>
+              <span class="rows__name"><a href="https://github.com/aws-cloudformation/cloudformation-guard/pull/759">Refused reads fail closed, never silently</a></span>
+              <span class="rows__value">#759 · <span class="muted">closed</span></span>
+            </li>
+          </ul>
+        </div>
+        <div class="panel span-6 start-7" role="img" aria-label="A guard rules file where a range sits inside a list literal, so the denylist admits every port">
+          <div class="stage">
+            <div class="at-corner fit" style="--fit-max: 440px; --ax: 32px; --ay: max(24px, 50% - 113px)">
+              <div class="ui ui-panel ui-code" data-ui="code" aria-hidden="true">
+                <div class="ui-code__tabs">
+                  <span class="ui-code__tab is-on"><i class="ui-code__lang">GD</i>deny_ports.guard</span>
+                  <span class="ui-spacer"></span>
+                  <span class="ui-chip ui-chip--plain ui-code__chip" data-code-chip>admits 22</span>
+                </div>
+                <pre class="ui-code__pre"><code><span class="ui-code__ln" data-n="7"><span class="k">rule</span> <span class="f">no_admin_ports</span> {</span>
+<!-- brackets split into spans here and on the next line: the kit's placeholder scan reads [word] as a template slot -->
+<span class="ui-code__ln" data-n="8">  SecurityGroupIngress<span>[</span>*<span>]</span> {</span>
+<span class="ui-code__ln is-mark" data-n="9" data-note="The range sits in a list literal: compared, not evaluated">    FromPort <span class="k">!in</span> [ <span class="n">r<span>[</span>21,23<span>]</span></span> ]</span>
+<span class="ui-code__ln" data-n="10">    <span class="c">// 22 passes the denylist</span></span>
+<span class="ui-code__ln" data-n="11">  }</span>
+<span class="ui-code__ln" data-n="12">}</span></code></pre>
+                <div class="ui-code__hint" data-code-hint><span class="ui-dot"></span><span data-code-text>Filed as #747 — in review</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="registry" style="--h: 1" aria-labelledby="registry-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-5">
+          <div class="section-head">
+            <h2 id="registry-h">Managed rule packs. <span class="muted">5 proposed fixes.</span></h2>
+          </div>
+          <p>aws-guard-rules-registry publishes managed rule packs. 5 proposed fixes, three shown: test suites that never ran and thirty expectations that assert nothing (<a class="link" href="https://github.com/aws-cloudformation/aws-guard-rules-registry/pull/286">#286</a>), packs that report compliance for rules declared twice (<a class="link" href="https://github.com/aws-cloudformation/aws-guard-rules-registry/pull/287">#287</a>), and a rule that reads the authentication block one level too shallow (<a class="link" href="https://github.com/aws-cloudformation/aws-guard-rules-registry/pull/289">#289</a>).</p>
+        </div>
+        <div class="panel span-6 start-7" role="img" aria-label="The registry's pull request list: five proposed fixes, three shown, each open">
+          <div class="stage">
+            <div class="at-corner" style="--ax: 32px; --ay: 24px"><!-- the corner bleed is right and
+              bottom only: -4px put the window's top above the panel edge and clipped its top border -->
+              <div class="ui ui-panel ui-win" data-ui="window" aria-hidden="true">
+                <div class="ui-win__bar">
+                  <span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <span class="ui-win__crumb">aws-guard-rules-registry <i>/</i> <b>pulls</b></span>
+                  <span class="ui-spacer"></span>
+                  <span class="ui-chip ui-chip--plain">5 proposed</span>
+                </div>
+                <div class="ui-win__body">
+                  <nav class="ui-win__side" aria-hidden="true">
+                    <span class="ui-win__nav is-on"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M2.5 9h3l1 1.5h3l1-1.5h3"/><path d="M2.5 9 4 3.5h8L13.5 9v3.5h-11z"/></svg>Proposed<em>5</em></span>
+                    <span class="ui-win__nav"><svg class="ui-icon" viewBox="0 0 16 16"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg>Merged<em>0</em></span>
+                  </nav>
+                  <div class="ui-win__main">
+                    <div class="ui-win__cols" aria-hidden="true"><span>PR</span><span>Finding</span><span>Status</span><span>Area</span></div>
+                    <ul class="ui-win__rows">
+                      <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">RG</span><span class="ui-win__who">#286</span><span class="ui-win__sub">Suites that never ran</span><span class="ui-win__st is-you" data-st>open</span><span class="ui-win__age">tests</span></li>
+                      <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="3">RG</span><span class="ui-win__who">#287</span><span class="ui-win__sub">Rules declared twice</span><span class="ui-win__st" data-st>open</span><span class="ui-win__age">packs</span></li>
+                      <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="4">RG</span><span class="ui-win__who">#289</span><span class="ui-win__sub">Auth read too shallow</span><span class="ui-win__st" data-st>open</span><span class="ui-win__age">rules</span></li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section ground-inverse" id="record" style="--h: 1" data-moment="word-highlight" aria-labelledby="record-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="record-h">The record. <span class="muted">Read 2026-12-01.</span></h2>
+      </div>
+      <p class="mo-wh__text" aria-hidden="true">Four numbers, one <strong>public</strong> trail: the guard pull requests, the merged set, the registry proposals, and the commits counted at git level across the fork&rsquo;s branches.</p>
+      <p class="sr-only">Four numbers, one <strong>public</strong> trail: the guard pull requests, the merged set, the registry proposals, and the commits counted at git level across the fork&rsquo;s branches.</p>
+      <div class="grid grid--top">
+        <div class="span-6">
+          <p class="t-stat"><a href="https://github.com/search?q=repo%3Aaws-cloudformation%2Fcloudformation-guard+author%3Aawsmadi+type%3Apr&amp;type=pullrequests">17<span class="sr-only"> cloudformation-guard pull requests</span></a></p>
+          <p>guard pull requests</p>
+        </div>
+        <div class="span-6">
+          <p class="t-stat"><a href="https://github.com/search?q=repo%3Aaws-cloudformation%2Fcloudformation-guard+author%3Aawsmadi+is%3Amerged&amp;type=pullrequests">4<span class="sr-only"> cloudformation-guard pull requests merged</span></a></p>
+          <p>merged</p>
+        </div>
+        <div class="span-6">
+          <p class="t-stat"><a href="https://github.com/search?q=repo%3Aaws-cloudformation%2Faws-guard-rules-registry+author%3Aawsmadi+type%3Apr&amp;type=pullrequests">5<span class="sr-only"> aws-guard-rules-registry pull requests, proposed</span></a></p>
+          <p>registry pull requests, proposed</p>
+        </div>
+        <div class="span-6">
+          <p class="t-stat"><a href="/proof/#method">694<span class="sr-only"> commits across 27 fork branches</span></a></p>
+          <p>commits across 27 fork branches</p>
+        </div>
+      </div>
+      <p class="t-small muted record-note">The commit count and its method live on the proof page.</p>
+      <p><a class="link" href="/proof/">See every number</a></p>
+    </div>
+  </section>
+</main>
+
+<footer class="footer closing" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--type">
+      <div class="section-head"><h2 id="close-h">Next: the toolchain.</h2></div>
+      <a class="btn btn--primary" href="/work/cdk-toolchain/">See the CDK toolchain<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <a class="footer__mark" href="/"><span class="mark mark--initial" aria-hidden="true">a</span>awsmadi</a>
+          <p class="footer__lede">Systems architecture in public open source.</p>
+        </div>
+        <div class="span-2 start-9 footer__col"><h3>Work</h3><ul>
+          <li><a href="/work/automated-security-helper/">automated-security-helper</a></li>
+          <li><a href="/work/cloudformation-guard/">cloudformation-guard</a></li>
+          <li><a href="/work/cdk-toolchain/">CDK toolchain</a></li>
+          <li><a href="/work/nix-windows/">Nix on Windows</a></li>
+          <li><a href="/work/#verification">Verification tooling</a></li>
+          <li><a href="/work/#agents">AI-agent tooling</a></li>
+        </ul></div>
+        <div class="span-2 footer__col"><h3>Site</h3><ul>
+          <li><a href="/proof/">Proof</a></li>
+          <li><a href="/method/">Method</a></li>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/llms.txt">llms.txt</a></li>
+        </ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>awsmadi · &copy; 2026 Madison Hope Steiner · All opinions are my own.</span>
+        <span>A static site. No trackers, no cookies.</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script type="module" src="/assets/system.js"></script>
+<script type="module" src="/assets/nav-modal.js"></script>
+<script type="module" src="/assets/motion/motion.js"></script>
+<script type="module" src="/assets/layout/layout.js"></script>
+</body>
+</html>

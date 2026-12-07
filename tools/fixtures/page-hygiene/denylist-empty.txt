@@ -1,0 +1,3 @@
+# Fixture denylist with a line that matches the empty string (a trailing
+# "|"), which would flag every file; the checker must refuse it (exit 2).
+denied-sample-term|

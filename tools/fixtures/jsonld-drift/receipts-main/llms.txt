@@ -1,0 +1,6 @@
+# Receipts fixture: every count.sh link names the publish branch "main".
+# The runner copies this tree to the temp directory and builds a repository
+# around it in several shapes: main checked out, HEAD detached at a commit
+# without the script, a clone with only origin/main, and a master-only
+# repository (the one shape that must fail, RECEIPT BRANCH).
+- (https://github.com/awsmadi/awsmadi.github.io/blob/main/tools/count.sh)

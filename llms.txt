@@ -1,0 +1,90 @@
+# Madison Hope Steiner (awsmadi)
+
+> Systems architect, CISSP. Public open-source work across six areas: security
+> tooling (automated-security-helper), policy as code (cloudformation-guard,
+> aws-guard-rules-registry), infrastructure as code (jsii, the AWS CDK toolchain),
+> build systems (the Nix Windows port), verification tooling (turbo-lean), and
+> AI-agent tooling (MCP servers). As of 2026-12-01: 6,620 commits authored across
+> public branches and 449 merged pull requests on public GitHub (755 total).
+
+All opinions on this site are the author's own.
+
+The GitHub account `awsmadi` (https://github.com/awsmadi) is the canonical home of
+this work. This site, https://awsmadi.github.io/, is its index. The headline
+pull-request counts link to the GitHub searches under Verify below; per-repository
+and commit counts are measured from the public record, as the proof page's method
+section describes (https://awsmadi.github.io/proof/#method).
+
+## Pages
+
+- [Landing](https://awsmadi.github.io/): the record in one page
+- [Work index](https://awsmadi.github.io/work/): six areas of open-source work, with four case studies
+- [automated-security-helper](https://awsmadi.github.io/work/automated-security-helper/)
+- [cloudformation-guard](https://awsmadi.github.io/work/cloudformation-guard/)
+- [CDK toolchain](https://awsmadi.github.io/work/cdk-toolchain/)
+- [Nix on Windows](https://awsmadi.github.io/work/nix-windows/)
+- [Proof](https://awsmadi.github.io/proof/): every figure with its source, and the counting method
+- [Method](https://awsmadi.github.io/method/): the three rules the work follows, each with a receipt
+- [About](https://awsmadi.github.io/about/)
+
+## Work
+
+- [awslabs/automated-security-helper](https://github.com/awslabs/automated-security-helper):
+  top contributor by default-branch commits; 669 pull requests, 426 merged. Scanner layer,
+  fail-closed plugin bases, suppression system bound to syntax-tree digests,
+  container images as scan assets, result pipeline.
+- [aws-cloudformation/cloudformation-guard](https://github.com/aws-cloudformation/cloudformation-guard):
+  evaluator correctness in the Rust policy-as-code engine; 17 pull requests,
+  4 merged, 694 commits across the public fork branches.
+- [aws-cloudformation/aws-guard-rules-registry](https://github.com/aws-cloudformation/aws-guard-rules-registry):
+  5 pull requests proposing fixes to rule packs and test suites that asserted
+  nothing.
+- [aws/jsii](https://github.com/aws/jsii): 4 merged pull requests — kernel
+  performance (Map lookups, FQN cache, promise cleanup) and runtime bundle
+  size (webpack compress and mangle).
+- [aws/aws-cdk-cli](https://github.com/aws/aws-cdk-cli): QuickSight hotswap via
+  CCAPI; Fn::ForEach support in cloudformation-diff.
+- [awslabs/mcp](https://github.com/awslabs/mcp): 4 pull requests, 1 merged
+  (document-loader: configurable file-size limit, slide image extraction); read
+  2026-12-04.
+- [sqlalchemy-redshift](https://github.com/sqlalchemy-redshift/sqlalchemy-redshift/pulls?q=is%3Apr+author%3Aawsmadi):
+  the Amazon Redshift dialect for SQLAlchemy; one pull request (build modernization), closed; read 2026-12-04.
+- [NixOS/nix](https://github.com/NixOS/nix): Windows port work; 11 merged pull
+  requests, 83 commits.
+- [Th0rgal/turbo-lean](https://github.com/Th0rgal/turbo-lean): distributed build,
+  verification, and counterexample tooling for Lean 4; 35 pull requests, 4 merged
+  (read 2026-12-07), 496 commits (read 2026-12-01).
+- One pull request each in
+  [ChromeDevTools/chrome-devtools-mcp](https://github.com/ChromeDevTools/chrome-devtools-mcp/compare/main...awsmadi:chrome-devtools-mcp:main),
+  [johnhuang316/code-index-mcp](https://github.com/johnhuang316/code-index-mcp/pulls?q=is%3Apr+author%3Aawsmadi),
+  [0xPlaygrounds/rig](https://github.com/0xPlaygrounds/rig/pulls?q=is%3Apr+author%3Aawsmadi),
+  [mondoohq/skillcheck](https://github.com/mondoohq/skillcheck/pulls?q=is%3Apr+author%3Aawsmadi), and
+  [nix-windows/nix-windows-demo](https://github.com/nix-windows/nix-windows-demo/pulls?q=is%3Apr+author%3Aawsmadi);
+  read 2026-12-04. chrome-devtools-mcp has since turned off pull requests, so its
+  link goes to the four commits in the awsmadi fork (read 2026-12-07).
+
+## Principles
+
+- Checks fail closed: a check that passes silently when its tool is missing
+  converts an outage into a clean bill of health.
+- The tree under test is input, not configuration: code under test must never
+  choose the checker's settings, plugins, or paths.
+- A check that can't fail proves nothing.
+
+## Verify
+
+- All pull requests: https://github.com/search?q=author%3Aawsmadi+type%3Apr&type=pullrequests
+- Merged: https://github.com/search?q=author%3Aawsmadi+is%3Amerged&type=pullrequests
+- ASH pull requests: https://github.com/search?q=repo%3Aawslabs%2Fautomated-security-helper+author%3Aawsmadi+type%3Apr&type=pullrequests
+- ASH merged: https://github.com/search?q=repo%3Aawslabs%2Fautomated-security-helper+author%3Aawsmadi+is%3Amerged&type=pullrequests
+- ASH contributors (default-branch commits): https://github.com/awslabs/automated-security-helper/graphs/contributors
+- cloudformation-guard merged: https://github.com/search?q=repo%3Aaws-cloudformation%2Fcloudformation-guard+author%3Aawsmadi+is%3Amerged&type=pullrequests
+- jsii merged: https://github.com/search?q=repo%3Aaws%2Fjsii+author%3Aawsmadi+is%3Amerged&type=pullrequests
+- aws-cdk-cli merged: https://github.com/search?q=repo%3Aaws%2Faws-cdk-cli+author%3Aawsmadi+is%3Amerged&type=pullrequests
+- aws-cdk-cli pull requests: https://github.com/search?q=repo%3Aaws%2Faws-cdk-cli+author%3Aawsmadi+type%3Apr&type=pullrequests
+- guard-rules-registry pull requests: https://github.com/search?q=repo%3Aaws-cloudformation%2Faws-guard-rules-registry+author%3Aawsmadi+type%3Apr&type=pullrequests
+- turbo-lean pull requests: https://github.com/search?q=repo%3ATh0rgal%2Fturbo-lean+author%3Aawsmadi+type%3Apr&type=pullrequests
+- turbo-lean merged: https://github.com/search?q=repo%3ATh0rgal%2Fturbo-lean+author%3Aawsmadi+is%3Amerged&type=pullrequests
+- mcp pull requests: https://github.com/search?q=repo%3Aawslabs%2Fmcp+author%3Aawsmadi+type%3Apr&type=pullrequests
+- nix merged: https://github.com/search?q=repo%3ANixOS%2Fnix+author%3Aawsmadi+is%3Amerged&type=pullrequests
+- Commit counts, reproduced by tools/count.sh in the site repository (git rev-list across public branches, deduplicated by sha): https://github.com/awsmadi/awsmadi.github.io/blob/main/tools/count.sh

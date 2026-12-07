@@ -1,0 +1,47 @@
+/* site-wide overrides, loaded after the kit's stylesheets on every page;
+   page-specific rules stay in each page's own <style>. */
+
+/* the kit fixes a >=1280 close at exactly its screen count (system.css height: --h x 100svh)
+   and hands the close row what the links row leaves (footer.closing > .wrap is a 1fr/auto
+   grid). On short desktop screens one screen is too short for this site's closes, so every
+   close takes the kit's own 640-1279 shape at >=1280 too: at least its screens, growing past
+   them only when its content needs more, the .wrap taking all of it, and the close's button
+   never shrunk. Where the content fits inside its screens, this renders exactly as the kit's
+   fixed close does. A .g2 close keeps the kit's two-screen grid. The word close has one more
+   rule, next in this file. */
+@media (min-width: 1280px) {
+  #contact:not(.g2) {
+    height: auto;
+    min-height: calc(var(--h, 1) * 100vh);
+    min-height: calc(var(--h, 1) * 100svh);
+    display: flex; flex-direction: column;
+  }
+  #contact:not(.g2) > .wrap { flex: 1 0 auto; height: auto; min-height: 0; }
+  #contact:not(.g2) .closing__cta > .btn { flex-shrink: 0; }
+}
+
+/* the word close: its word is bottom-anchored (system.css .close__word { margin-top: auto }).
+   Here the kit's 64px row gap above the links row becomes the close's own 32px column gap plus
+   a spacer that takes up to 32px of free space before the word's auto margin gets the rest. A
+   flex column's intrinsic height counts the spacer's 0 basis, so the close needs 32px less than
+   the block above would give it (with the kit's gap its content measures 905.9-929.6px across
+   1280-1600 wide), and the landing's word close fits one screen from 900px tall up, the
+   multiple the design checker's section rule expects. Where the content fits with room to
+   spare, the word keeps the kit's 64px clearance from the links row; from 900 to 929px tall
+   the clearance is 64px minus the excess, exactly as the kit's fixed screen drew it; and
+   content that needs more (a user's minimum font size, text spacing) grows the close instead
+   of covering the links row. Below 900px tall the block above grows the close with the kit's
+   64px gap. A .g2 close keeps the kit's two-screen grid here too. */
+@media (min-width: 1280px) and (min-height: 900px) {
+  #contact:not(.g2):has(> .wrap > .closing__cta.close--word) > .wrap { row-gap: 0; }
+  #contact:not(.g2) .closing__cta.close--word::after { content: ""; flex: 1 0 0; max-height: var(--s-6); }
+}
+
+/* forced colors (Windows High Contrast): every link keeps an underline. The kit's gradient
+   underlines (motion.css) are background images and do not paint there, and a component rule
+   that clears text-decoration (the landing's hero org links) would otherwise win over a bare
+   a rule. The !important is the guarantee, whatever a component or a later kit selector sets.
+   Surface hairlines stay in each page's own forced-colors block. */
+@media (forced-colors: active) {
+  a:any-link { text-decoration-line: underline !important; }
+}

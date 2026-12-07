@@ -1,0 +1,5 @@
+# Fixture denylist for check-page-hygiene: synthetic terms only, so no real
+# denied term is ever committed. The real list is tools/denylist.local.txt
+# (gitignored).
+denied-sample-term
+denied sample phrase

@@ -1,0 +1,757 @@
+<!doctype html>
+<html lang="en" data-type="software" data-radius="sharp" data-ground="sky" data-buttons="solid" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>automated-security-helper · Madison Hope Steiner (awsmadi)</title>
+<meta name="description" content="426 merged pull requests in awslabs/automated-security-helper: digest-bound suppressions, fail-closed plugin bases, container-image scan assets; scanner isolation in review.">
+<meta name="author" content="Madison Hope Steiner">
+<meta name="site-kind" content="software">
+<meta name="page-type" content="software">
+<link rel="canonical" href="https://awsmadi.github.io/work/automated-security-helper/">
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="automated-security-helper · Madison Hope Steiner (awsmadi)">
+<meta property="og:description" content="426 merged pull requests in awslabs/automated-security-helper: digest-bound suppressions, fail-closed plugin bases, container-image scan assets; scanner isolation in review.">
+<meta property="og:url" content="https://awsmadi.github.io/work/automated-security-helper/">
+<meta property="og:site_name" content="awsmadi">
+<meta property="og:image" content="https://awsmadi.github.io/share.jpg">
+<meta property="og:image:width" content="1440">
+<meta property="og:image:height" content="900">
+<meta property="og:image:alt" content="Madison Hope Steiner — awsmadi. Systems architect, CISSP. Public open source.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="automated-security-helper · Madison Hope Steiner (awsmadi)">
+<meta name="twitter:description" content="426 merged pull requests in awslabs/automated-security-helper: digest-bound suppressions, fail-closed plugin bases, container-image scan assets; scanner isolation in review.">
+<meta name="twitter:image" content="https://awsmadi.github.io/share.jpg">
+<meta name="twitter:image:alt" content="Madison Hope Steiner — awsmadi. Systems architect, CISSP. Public open source.">
+
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="sitemap" href="/sitemap.xml" type="application/xml">
+<meta name="theme-color" content="#101317">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://awsmadi.github.io/work/automated-security-helper/#page",
+      "url": "https://awsmadi.github.io/work/automated-security-helper/",
+      "name": "automated-security-helper · Madison Hope Steiner (awsmadi)",
+      "dateModified": "2026-12-07",
+      "isPartOf": { "@id": "https://awsmadi.github.io/#site" },
+      "about": [
+        { "@id": "https://awsmadi.github.io/#person" },
+        { "@type": "SoftwareSourceCode", "name": "automated-security-helper", "codeRepository": "https://github.com/awslabs/automated-security-helper" }
+      ],
+      "breadcrumb": { "@id": "https://awsmadi.github.io/work/automated-security-helper/#breadcrumb" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://awsmadi.github.io/work/automated-security-helper/#breadcrumb",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://awsmadi.github.io/" },
+        { "@type": "ListItem", "position": 2, "name": "Work", "item": "https://awsmadi.github.io/work/" },
+        { "@type": "ListItem", "position": 3, "name": "automated-security-helper", "item": "https://awsmadi.github.io/work/automated-security-helper/" }
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://awsmadi.github.io/#site",
+      "url": "https://awsmadi.github.io/",
+      "name": "awsmadi",
+      "alternateName": "Madison Hope Steiner",
+      "description": "Systems architect (CISSP) working in public open source: security tooling (automated-security-helper), policy as code (cloudformation-guard, aws-guard-rules-registry), infrastructure as code (jsii and the CDK toolchain), build systems (the Nix Windows port), verification tooling (turbo-lean), and AI-agent tooling (MCP servers).",
+      "author": { "@id": "https://awsmadi.github.io/#person" },
+      "publisher": { "@id": "https://awsmadi.github.io/#person" }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://awsmadi.github.io/#person",
+      "name": "Madison Hope Steiner",
+      "alternateName": ["awsmadi", "mh0pe"],
+      "url": "https://awsmadi.github.io/",
+      "description": "Systems architect (CISSP) working in public open source: security tooling (automated-security-helper), policy as code (cloudformation-guard, aws-guard-rules-registry), infrastructure as code (jsii and the CDK toolchain), build systems (the Nix Windows port), verification tooling (turbo-lean), and AI-agent tooling (MCP servers).",
+      "jobTitle": "Systems Architect",
+      "hasCredential": {
+        "@type": "EducationalOccupationalCredential",
+        "name": "CISSP",
+        "credentialCategory": "certification"
+      },
+      "knowsAbout": [
+        "systems architecture",
+        "security tooling",
+        "policy as code",
+        "infrastructure as code",
+        "build systems",
+        "verification tooling",
+        "AI-agent tooling",
+        "AWS CloudFormation",
+        "AWS CDK",
+        "jsii",
+        "Nix",
+        "Lean 4",
+        "Model Context Protocol",
+        "Rust",
+        "Python",
+        "TypeScript"
+      ],
+      "sameAs": [
+        "https://github.com/awsmadi",
+        "https://mh0pe.github.io/",
+        "https://github.com/mh0pe",
+        "https://www.linkedin.com/in/madisonhsteiner",
+        "https://www.credly.com/users/madisonhsteiner",
+        "https://www.codementor.io/@madisonsteiner",
+        "https://dev.to/mh0pe",
+        "https://hashnode.com/@mh0pe",
+        "https://hackernoon.com/u/mh0pe",
+        "https://daily.dev/mh0pe"
+      ]
+    }
+  ]
+}
+</script>
+
+<link rel="preload" href="/assets/fonts/fraunces-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/figtree-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/jetbrains-mono-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* self-hosted latin subsets of the dealt pairing; no third-party request */
+@font-face {
+  font-family: "Fraunces";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("/assets/fonts/fraunces-latin-var.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Figtree";
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url("/assets/fonts/figtree-latin-var.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-weight: 400 500;
+  font-display: swap;
+  src: url("/assets/fonts/jetbrains-mono-latin-var.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+</style>
+<link rel="stylesheet" href="/assets/system.css">
+<link rel="stylesheet" href="/assets/ui/cards.css">
+<link rel="stylesheet" href="/assets/motion/motion.css">
+<link rel="stylesheet" href="/assets/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="/assets/layout/layout.css">
+<link rel="stylesheet" href="/assets/icons/icon.css">
+<style>
+:root {
+  --p-bg: #101317; --p-surface: #171b21; --p-ink: #e9ecf1; --p-muted: #9ba5b1;
+  --p-accent: #e3a84e; --p-accent-ink: #101317; --p-action: #e3a84e; --p-action-ink: #101317;
+  --p-inv-bg: #e9ecf1; --p-inv-surface: #d8dbe0; --p-inv-ink: #101317; --p-inv-muted: #595c61;
+  --p-inv-accent: #101317; --p-inv-accent-ink: #e9ecf1; --p-inv-action: #101317; --p-inv-action-ink: #e9ecf1;
+  --font-display: "Fraunces", Georgia, serif;
+  --font-text: "Figtree", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 400;
+  --display-tracking: -0.02em;
+  --display-tracking-xl: -0.028em;
+  --display-axes: 'SOFT' 30, 'WONK' 0;
+}
+</style>
+<link rel="stylesheet" href="/assets/ui/base.css">
+<link rel="stylesheet" href="/assets/ui/window/fragment.css">
+<link rel="stylesheet" href="/assets/ui/terminal-run/fragment.css">
+<link rel="stylesheet" href="/assets/ui/notify/fragment.css">
+<link rel="stylesheet" href="/assets/ui/files/fragment.css">
+<link rel="stylesheet" href="/assets/diagrams/diagram.css">
+<link rel="stylesheet" href="/site.css">
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script src="/assets/backgrounds/backgrounds.js"></script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="/assets/moments/moments.js">
+<link rel="modulepreload" href="/assets/moments/lib.js">
+<link rel="modulepreload" href="/assets/moments/word-highlight/moment.js">
+<style>
+/* page CSS: inside visuals only, plus the card groups' --p-h */
+/* the split's lit frame: the sky ground with one soft light and a fine grain (the landing's art) */
+.hero__art { background:
+    radial-gradient(70% 60% at 18% 12%, color-mix(in oklab, var(--ground-surface) 80%, white), transparent 70%),
+    radial-gradient(60% 50% at 90% 100%, color-mix(in oklab, var(--ground-bg) 80%, var(--ground-accent)), transparent 70%),
+    var(--ground-bg); }
+.hero__art::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .22; mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .3 0 0 0 0 .3 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+/* the report window keeps its content clear of the frame's right cut: 48px past the status chips */
+.hero__art > .ly-piece--main { padding-right: var(--ly-cut-room); }
+.hero__art > .ly-float { left: var(--s-6); bottom: var(--s-6); z-index: 2; width: min(340px, calc(100% - 2 * var(--s-6))); }
+.hero__art .ly-float__title { overflow-wrap: anywhere; }
+@media (max-width: 1023px) { .hero__art { --ly-cut: 0px; } .hero__art > .ly-float { left: var(--s-4); bottom: var(--s-4); } }
+@media (max-width: 639px) {
+  .hero__art .ui-win__bar .ui-chip { display: none; }
+}
+.hero__proof { font-size: var(--t-small); color: color-mix(in oklab, var(--muted) 35%, var(--ink)); }
+/* #what: the one-verdict terminal on its own lit panel, reaching down the band so the
+   gap to #changed stays in the page's rhythm; the terminal sits symmetric between the insets */
+#what .panel { --p-h: 592px; }
+/* the panel takes what its screen leaves, at every width: the grid fills the section and the panel
+   fills its row, so the air to #changed is the two paddings and nothing pools under the panel */
+#what > .wrap > .grid { flex: 1 1 auto; }
+@media (min-width: 1280px) {
+  #what .grid--top { align-items: stretch; }
+}
+@media (max-width: 1023px) {
+  #what > .wrap > .grid { grid-template-rows: auto minmax(0, 1fr); }
+  #what .panel { --p-h: 240px; margin-top: var(--s-7); }
+}
+/* at tablet and phone the report window's Where column gives its room to the finding text */
+@media (max-width: 1023px) {
+  .hero__art .ui-win__cols span:nth-child(4), .hero__art .ui-win__age { display: none; }
+}
+/* #changed: four receipts over two screens; one --p-h for the group */
+#changed .panel { --p-h: 336px; }
+/* the short desktop (1024x768): shallower receipts, so the four still land on two screens */
+@media (min-width: 1024px) and (max-width: 1279px) { #changed .panel { --p-h: 200px; } }
+/* the tablet's one-column stack mirrors the kit's wide-screen arm: each screen's card grid runs to
+   its row's foot and the cards' panels absorb what their screen leaves, so neither row holds a hole */
+@media (min-width: 640px) and (max-width: 1023px) {
+  #changed > .wrap > .grid:last-child { align-self: stretch; }
+  #changed > .wrap > .group > .grid:last-child { flex: 1 1 auto; min-height: 0; }
+  #changed .panel { --p-h: 180px; }
+}
+/* the isolation diagram sits on the lit panel: it takes the ground's own tokens, rests, and its
+   captions wrap inside their tiles (the landing's diagram treatment) */
+#changed .card--diagram .panel { --bg: var(--ground-bg); --surface: var(--ground-surface); --card: var(--ground-surface); --ink: var(--ground-ink); --muted: var(--ground-muted); }
+#changed .dg { --dg-muted: var(--ground-ink); }
+#changed .dg, #changed .dg * { transition: none !important; animation: none !important; }
+#changed .dg .dg-cap, #changed .dg .dg-cap__l, #changed .dg .dg-cap__s { white-space: normal; }
+#changed .dg .dg-cap { max-width: 96px; }
+/* under 480px the diagram lanes render as pills (kindCompact in the data) */
+@media (max-width: 639px) {
+  /* #changed stays inside its two phone screens: hard shallow crops (the fades go), tighter
+     gaps, and the diagram card keeps its words while its panel waits for a wider screen
+     (the kit's vertical diagram floors at 300px, deeper than the phone crop allows) */
+  #changed .panel { --p-h: 80px; }
+  #changed .card--diagram .panel { display: none; }
+  #changed .stage { --fade-h: 0px; --ay-sm: 8px; }
+  #changed .wrap { gap: 16px; }
+  #changed .wrap .grid { row-gap: 12px; }
+  #changed .section-head { margin-bottom: 8px; }
+  #changed .card { --c-pad: 16px; }
+  /* the lock card's crop ends on the first notification's own line (8px rise + 64px note,
+     measured); the notes under the cut hide whole */
+  #changed .card--lock .panel { --p-h: 72px; }
+  #changed .card--lock .ui-note:nth-child(n+2) { visibility: hidden; }
+  /* the plugin window ends on whole rows inside the phone crop: the bar (53px) plus the first row
+     (56px), measured from the panel top with the 8px rise; rows under the cut hide whole */
+  #changed .card--plugins .panel { --p-h: 109px; }
+  #changed .card--plugins .ui-win__rows > li:nth-child(n+2) { visibility: hidden; }
+  /* the scan-asset mock keeps its status chip and first tile row whole (8px rise + 32px chip +
+     14px gap + 124px tile row, measured); the tiles under the cut hide whole */
+  #changed .card--assets .panel { --p-h: 178px; }
+  #changed .card--assets .ui-file:nth-child(n+3) { visibility: hidden; }
+  /* the record's stats sit two by two (the statement line above needs the rows back), no empty
+     half-column inside the band */
+  #record .grid--top { row-gap: var(--s-5); }
+  #record .grid--top > .span-3 { grid-column: span 6; }
+  /* each shipped row stacks: the name takes the row's width and the id-and-status value sits under
+     it, left-aligned on one line (the pinned second column orphaned the separator dot) */
+  #shipped .rows > li { grid-template-columns: minmax(0, 1fr); }
+  #shipped .rows__value { grid-column: 1; grid-row: auto; justify-self: start; text-align: left; white-space: nowrap; max-width: none; }
+  /* the icons sit bare on the page here, the row on the container lines: first tile on the left
+     line, last on the right (the frame's box and padding would inset them) */
+  #shipped .frame { padding: 0; border: 0; background: none; }
+  #shipped .ic-dark { width: 100%; }
+  #shipped .ic-row { justify-content: space-between; gap: var(--s-2); }
+  /* the hero's art and proof give back the lines the long lead needs */
+  .hero__art { margin-top: var(--s-4); }
+  .hero__proof { margin-top: var(--s-4); }
+}
+/* the shipped list and its icons frame share the tablet screen (the list column is wide enough),
+   and the frame takes what the screen leaves, so the section lands on one whole screen */
+@media (min-width: 640px) and (max-width: 1023px) {
+  #shipped > .wrap > .grid { flex: 1 1 auto; }
+  #shipped .rows { grid-column: span 6; }
+  #shipped .frame { grid-column: span 6; align-self: stretch; --ratio: 0%; }
+}
+/* the phone hugs the icon stack instead of holding a tall empty frame */
+@media (max-width: 639px) { #shipped .frame { --ratio: 0%; } }
+/* the icons row: full width always; centred where it has room, on the container lines on a phone
+   (the 639 rule above) */
+#shipped .ic-row { width: 100%; }
+@media (min-width: 640px) { #shipped .ic-row { gap: var(--s-5); justify-content: center; } }
+/* the frame's desktop ratio lives here (not inline), so the stacked widths may let it go. The 86%
+   the page shipped with keeps the footer gap on the page's median (40% opened a 436px gap at 1440
+   and left the band half empty); centering the icon row answers the empty-frame note without
+   shrinking the frame out of the section's rhythm */
+@media (min-width: 1024px) {
+  #shipped .frame { --ratio: 86%; }
+}
+/* at 1024-1279 the frame's width-driven ratio tops out at 373px and leaves a 302px gap to the
+   footer (median 189); a floor of 444px puts the gap back inside the band (measured 231) */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  #shipped .frame { min-height: 444px; }
+}
+/* the close keeps the kit's full-width action: both narrowings tried here (margin-top:auto, then
+   width:fit-content) read as footer emptiness at 1440 (52% and 53% against the 50% ceiling) */
+/* the record's method line under the tiles; the figures are 44px targets on a phone */
+#record .record-note { margin-top: var(--s-6); max-width: 68ch; }
+/* the figures take a clear group gap under the statement line (they sat ~15px under its
+   descenders, tighter than the line's own leading) */
+#record .grid--top { margin-top: var(--s-7); }
+#record .t-stat a { display: inline-flex; align-items: center; justify-content: flex-start; min-height: 44px; min-width: 44px; }
+/* the shipped rows' links are 44px targets on a phone */
+#shipped .rows__name a, #shipped .rows__value a { display: inline-flex; align-items: center; min-height: 44px; }
+/* Fraunces' descenders need room under the close heading's line box */
+#contact .section-head h2 { padding-bottom: 0.12em; }
+/* no phone action bar on this site: the nav button moves into the open sheet, as it would with one */
+@media (max-width: 639px) {
+  .nav:not(.is-open) .nav__actions { display: none; }
+  .nav:not(.is-open) .nav__actions + .nav__toggle { margin-left: auto; }
+  /* the footer wordmark's initial tile put the text 21px off the page margin at 390 (the tile
+     itself sat on it); on a phone the word alone carries the mark and starts on the line */
+  .footer__mark .mark { display: none; }
+  /* the footer link columns leave their desktop start lines and share the phone row: the kit's
+     6/6 halves (165px) broke the longest repository name mid-token, so Work takes 7 and Site 5,
+     the siblings' split */
+  #contact .footer__col { grid-column: span 5; }
+  #contact .footer__col.start-9 { grid-column: span 7; }
+  /* the two category rows make the Work column six 44px rows against Site's four and push the
+     one-screen footer 8-79px past its screen multiple at 390: the footer's own phone gaps
+     return the height (proof/method's phone values where they set one, the rest one or two
+     steps down the 4/8 scale); the landing's two-screen g2m footer is left as it is */
+  #contact:not(.g2m) > .wrap { row-gap: var(--s-6); }
+  #contact:not(.g2m) .closing__cta { gap: var(--s-4); }
+  #contact:not(.g2m) .closing__links { gap: var(--s-4); }
+  #contact:not(.g2m) .closing__links > .grid { row-gap: var(--s-4); }
+  #contact:not(.g2m) .footer__col h3 { margin-bottom: var(--s-2); }
+  #contact:not(.g2m) .closing__links .stack-4 > * + * { margin-top: var(--s-2); }
+  #contact:not(.g2m) .footer__legal { padding-top: var(--s-3); gap: var(--s-2) var(--s-6); }
+}
+/* the scan-asset mock from 640: three columns (auto-fill made four and bled the fourth into the
+   stage's fade), and the piece sits whole inside the panel instead of running 64px past its right
+   edge, so no tile label is cut mid-word; a phone keeps the kit's two columns */
+@media (min-width: 640px) {
+  .ui-files__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+/* every width: the piece sits whole inside the panel with matching air each side; without this
+   the phone crop ran the tiles flush off the right edge (read as a cut, not a crop). The base
+   inset is 12px and the asset grid keeps 24px insets from 1024, where the slot has room; the
+   1024 rule must come after the base rule, because both carry the same weight and the later
+   one wins. On a phone the kit positions the piece by --ax-sm, so the width subtracts that pair */
+#changed .card--assets .at-corner.wide { --ax: 12px; }
+@media (min-width: 1024px) { #changed .card--assets .at-corner.wide { --ax: 24px; } }
+#changed .card--assets .stage > .wide { width: calc(100% - 2 * var(--ax, 32px)); }
+@media (max-width: 639px) {
+  #changed .card--assets .stage > .wide { width: calc(100% - 2 * var(--ax-sm, 16px)); }
+}
+/* Windows High Contrast: the surfaces whose separation is background fill alone get a
+   CanvasText hairline. The link underline is site-wide and lives in /site.css. */
+@media (forced-colors: active) {
+  .card, .panel, .frame, .ly-float, .ui-chip, .rcard, .ic-tile { border: 1px solid CanvasText; }
+}
+</style>
+</head>
+<body class="bg-topglow">
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="nav__logo" href="/"><span class="mark mark--initial" aria-hidden="true">a</span>awsmadi</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item">
+        <a class="nav__link" href="/work/" aria-current="page">Work <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav__menu">
+          <div class="wrap grid">
+            <div class="menu-col span-3">
+              <p class="t-label">AWS projects</p>
+              <a href="/work/automated-security-helper/">automated-security-helper<span>One CLI for a suite of scanners</span></a>
+              <a href="/work/cloudformation-guard/">cloudformation-guard<span>Hunts evaluator bugs</span></a>
+            </div>
+            <div class="menu-col span-3">
+              <p class="t-label">Toolchain and ports</p>
+              <a href="/work/cdk-toolchain/">CDK toolchain<span>jsii, diff and hotswap fixes</span></a>
+              <a href="/work/nix-windows/">Nix on Windows<span>The Windows port of Nix</span></a>
+            </div>
+            <div class="menu-col span-3">
+              <p class="t-label">Verification and agents</p>
+              <a href="/work/#verification">Verification tooling<span>turbo-lean, for Lean 4</span></a>
+              <a href="/work/#agents">AI-agent tooling<span>MCP servers and agents</span></a>
+            </div>
+            <a class="menu-card span-3 start-10" href="/work/automated-security-helper/">
+              <div class="panel">
+                <div class="stage stage--fade-br">
+                  <div class="at-corner" style="--ax: 20px; --ay: 24px">
+                    <div class="ui ui-notify" data-ui="notify" aria-hidden="true">
+                      <ul class="ui-notify__list" data-notify-list>
+                        <li class="ui-note"><span class="ui-note__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M8 2.5v7M5 6.5l3 3 3-3"/></svg></span><span class="ui-note__text"><span class="ui-note__title">Digest 9c41f2 broken<time datetime="2026-12-01">now</time></span><span class="ui-note__body">The code S-104 excused has changed</span></span></li>
+                        <li class="ui-note"><span class="ui-note__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg></span><span class="ui-note__text"><span class="ui-note__title">Suppression S-104 expired<time datetime="2026-12-01">now</time></span><span class="ui-note__body">The finding returns to the report</span></span></li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <span class="t-card">From PR #1237</span>
+              <span class="t-small muted">A suppression dies with the code it excused</span>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="nav__item"><a class="nav__link" href="/proof/">Proof</a></div>
+      <div class="nav__item"><a class="nav__link" href="/method/">Method</a></div>
+      <div class="nav__item"><a class="nav__link" href="/#elsewhere">Elsewhere</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary" rel="me" href="https://github.com/awsmadi">Open GitHub profile</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero hero--split" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text grid hero__grid">
+      <div class="hero__text span-5">
+        <h1 id="hero-h">One CLI that runs the security scanners.</h1>
+        <p class="hero__lead">automated-security-helper — ASH — is one CLI that runs Bandit, Semgrep, Checkov, Grype and more, then merges their findings into one report. It lives in awslabs, and most of my merged work lives in it.</p>
+        <div class="btn-row">
+          <a class="btn btn--primary" href="https://github.com/awslabs/automated-security-helper">Open the repository<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+          <a class="btn btn--secondary" href="https://github.com/search?q=repo%3Aawslabs%2Fautomated-security-helper+author%3Aawsmadi+is%3Amerged&amp;type=pullrequests">See the merged PRs</a>
+        </div>
+        <p class="hero__proof">426 merged pull requests; top contributor by default-branch commits. Read 2026-12-01.</p>
+      </div>
+      <div class="hero__art span-6 start-7" role="img" aria-label="An ash findings report: three findings, two from semgrep and one from checkov, one grype refusal that fails the scan closed, and a suppression pinned to syntax digest 9c41f2">
+        <div class="ly-piece ly-piece--main ui ui-panel ui-win" data-ui="window" aria-hidden="true">
+          <div class="ui-win__bar">
+            <span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="ui-win__crumb">ash <i>/</i> <b>report — 3 findings</b></span>
+            <span class="ui-spacer"></span>
+            <span class="ui-chip ui-chip--plain">scanners 4</span>
+            <span class="ui-chip ui-chip--plain">suppressed 1 (digest-bound)</span>
+          </div>
+          <div class="ui-win__body">
+            <nav class="ui-win__side" aria-hidden="true">
+              <span class="ui-win__nav is-on"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M2.5 9h3l1 1.5h3l1-1.5h3"/><path d="M2.5 9 4 3.5h8L13.5 9v3.5h-11z"/></svg>Findings<em>3</em></span>
+              <span class="ui-win__nav"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5"/><path d="M5.5 5.5l5 5M10.5 5.5l-5 5"/></svg>Refused<em>1</em></span>
+              <span class="ui-win__nav"><svg class="ui-icon" viewBox="0 0 16 16"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg>Suppressed<em>1</em></span>
+              <span class="ui-win__label">Scanners</span>
+              <span class="ui-win__nav"><span class="ui-win__hash">#</span>bandit</span>
+              <span class="ui-win__nav"><span class="ui-win__hash">#</span>semgrep</span>
+              <span class="ui-win__nav"><span class="ui-win__hash">#</span>checkov</span>
+              <span class="ui-win__nav"><span class="ui-win__hash">#</span>grype</span>
+            </nav>
+            <div class="ui-win__main">
+              <div class="ui-win__cols" aria-hidden="true"><span>Scanner</span><span>Finding</span><span>Severity</span><span>Where</span></div>
+              <ul class="ui-win__rows">
+                <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="3">SE</span><span class="ui-win__who">semgrep</span><span class="ui-win__sub">subprocess with shell=True</span><span class="ui-win__st" data-st>HIGH</span><span class="ui-win__age">src/run.py:41</span></li>
+                <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="3">SE</span><span class="ui-win__who">semgrep</span><span class="ui-win__sub">yaml.load without Loader</span><span class="ui-win__st" data-st>MED</span><span class="ui-win__age">pipeline/load.py:88</span></li>
+                <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="4">CH</span><span class="ui-win__who">checkov</span><span class="ui-win__sub">CKV_AWS_20 S3 bucket not private</span><span class="ui-win__st" data-st>LOW</span><span class="ui-win__age">infra/storage.tf:12</span></li>
+                <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="2">GR</span><span class="ui-win__who">grype</span><span class="ui-win__sub">tool missing; the scan fails closed</span><span class="ui-win__st is-you" data-st>REFUSED</span><span class="ui-win__age">—</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="ly-piece ly-float" aria-hidden="true">
+          <div class="ly-float__row"><span class="ly-live">.ash.lock</span><span>S-104</span></div>
+          <div class="ly-float__title">Pinned to syntax digest 9c41f2</div>
+          <div class="ly-float__row"><span>Code changed — the finding returns</span></div>
+        </div>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="section" id="what" style="--h: 1" aria-labelledby="what-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-5">
+          <div class="section-head">
+            <h2 id="what-h">One verdict from many security tools</h2>
+          </div>
+          <p>Every scanner has its own output, its own exit codes, and its own idea of severity. ASH&rsquo;s job is one trustworthy verdict. My job was the places that verdict could lie: silent tool failures, stale suppressions, and settings read from the code under scan.</p>
+        </div>
+        <div class="panel span-6 start-7" role="img" aria-label="An ash scan run: four scanners finish, three findings merge into one report, and the scan completes">
+          <div class="stage stage--fade-b">
+            <div class="at-rise fit" style="--fit-max: 440px; --ax: max(24px, 50% - 220px); --ay: max(24px, 50% - 133px); --ay-sm: 20px" data-ui-loop>
+              <div class="ui ui-panel ui-term" data-ui="terminal-run" aria-hidden="true">
+                <div class="ui-term__head">
+                  <span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <span class="ui-term__title">ash — scan</span>
+                  <span class="ui-meta">zsh</span>
+                  <span class="ui-spacer"></span>
+                  <span class="ui-chip ui-chip--plain ui-term__branch"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="3.5" r="1.5"/><circle cx="5" cy="12.5" r="1.5"/><circle cx="11" cy="5.5" r="1.5"/><path d="M5 5v6M11 7c0 2.6-6 1.8-6 4"/></svg>main</span>
+                </div>
+                <div class="ui-term__screen" data-term-screen>
+                  <div class="ui-term__track" data-term-track>
+                    <div class="ui-term__ln ui-term__cmd"><span class="ui-term__cwd">~/<span class="ui-term__up">src/</span>api</span><span class="ui-term__sig">$</span><span class="ui-term__typed" data-term-cmd>ash scan .</span></div>
+                    <div class="ui-term__ln ui-term__meter" data-term-out data-term-meter><span class="ui-term__bar" style="--p:1"><i></i></span><span class="ui-term__count" data-term-count>4 of 4 scanners</span></div>
+                    <div class="ui-term__ln ui-term__log" data-term-out data-term-step><svg class="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg><span class="ui-term__path">bandit</span><span class="ui-term__n">ok</span><span class="ui-term__t">0.4s</span></div>
+                    <div class="ui-term__ln ui-term__log" data-term-out data-term-step><svg class="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg><span class="ui-term__path">semgrep</span><span class="ui-term__n">2 findings</span><span class="ui-term__t">1.2s</span></div>
+                    <div class="ui-term__ln ui-term__log" data-term-out data-term-step><svg class="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg><span class="ui-term__path">checkov</span><span class="ui-term__n">1 finding</span><span class="ui-term__t">0.8s</span></div>
+                    <div class="ui-term__ln ui-term__log" data-term-out data-term-step><svg class="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg><span class="ui-term__path">grype</span><span class="ui-term__n">ok</span><span class="ui-term__t">2.1s</span></div>
+                    <div class="ui-term__ln ui-term__gap" data-term-out aria-hidden="true"></div>
+                    <div class="ui-term__ln ui-term__sum" data-term-out><span class="ui-term__key">Findings</span><span class="ui-term__val">3 merged</span><span class="ui-term__dim">(one report)</span></div>
+                    <div class="ui-term__ln ui-term__done" data-term-out data-term-done><span class="ui-term__ok"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.3 2.4 2.4 4.6-5"/></svg></span><b>Done</b><span class="ui-term__dim">in 4.5s</span></div>
+                    <div class="ui-term__ln ui-term__cmd" data-term-next><span class="ui-term__cwd">~/<span class="ui-term__up">src/</span>api</span><span class="ui-term__sig">$</span><span class="ui-term__typed"></span><i class="ui-term__caret" aria-hidden="true"></i></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section g2" id="changed" style="--hm: 2" aria-labelledby="changed-h">
+    <div class="wrap">
+      <div class="group">
+        <div class="section-head">
+          <h2 id="changed-h">What I changed</h2>
+        </div>
+        <div class="grid">
+          <article class="card card--row card--lock span-6">
+            <h3>Suppressions die with the code they excused</h3>
+            <p>An accepted finding is pinned to a syntax-tree digest in .ash.lock; when the code changes, the digest breaks and the finding returns.</p>
+            <p><a class="link" href="https://github.com/awslabs/automated-security-helper/pull/1237">#1237</a> · <a class="link" href="https://github.com/awslabs/automated-security-helper/pull/1185">#1185</a> <span class="muted">(merged)</span></p>
+            <div class="panel panel--flush" role="img" aria-label="Three notifications: digest 9c41f2 broken because the code S-104 excused has changed; suppression S-104 expired and the finding returns to the report; .ash.lock updated with one digest per accepted finding">
+              <div class="stage stage--fade-b">
+                <div class="at-rise fit" style="--fit-max: 400px; --ax: 24px; --ay: calc(100% - 208px); --ay-sm: 8px" data-ui-loop>
+                  <div class="ui ui-notify" data-ui="notify" aria-hidden="true">
+                    <ul class="ui-notify__list" data-notify-list>
+                      <li class="ui-note"><span class="ui-note__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M8 2.5v7M5 6.5l3 3 3-3"/></svg></span><span class="ui-note__text"><span class="ui-note__title">Digest 9c41f2 broken<time datetime="2026-12-01">now</time></span><span class="ui-note__body">The code S-104 excused has changed</span></span></li>
+                      <li class="ui-note"><span class="ui-note__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg></span><span class="ui-note__text"><span class="ui-note__title">Suppression S-104 expired<time datetime="2026-12-01">now</time></span><span class="ui-note__body">The finding returns to the report</span></span></li>
+                      <li class="ui-note"><span class="ui-note__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M3 8h10M8 3v10"/></svg></span><span class="ui-note__text"><span class="ui-note__title">.ash.lock updated<time datetime="2026-12-01">now</time></span><span class="ui-note__body">One digest per accepted finding</span></span></li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+          <article class="card card--row card--plugins span-6">
+            <h3>Plugin bases fail closed</h3>
+            <p>A scanner missing its tool, context, or results directory now refuses loudly instead of passing silently.</p>
+            <p><a class="link" href="https://github.com/awslabs/automated-security-helper/pull/1168">#1168</a> <span class="muted">(merged)</span></p>
+            <div class="panel panel--flush" role="img" aria-label="A plugin preflight window: bandit, semgrep and checkov loaded; grype refused because its tool is missing">
+              <div class="stage">
+                <div class="at-rise fit" style="--fit-max: 580px; --ax: 24px; --ay: 28px">
+                  <div class="ui ui-panel ui-win" data-ui="window" aria-hidden="true">
+                    <div class="ui-win__bar">
+                      <span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                      <span class="ui-win__crumb">ash <i>/</i> <b>plugins</b></span>
+                      <span class="ui-spacer"></span>
+                      <span class="ui-chip ui-chip--plain">1 refused</span>
+                    </div>
+                    <div class="ui-win__body">
+                      <nav class="ui-win__side" aria-hidden="true">
+                        <span class="ui-win__nav is-on"><svg class="ui-icon" viewBox="0 0 16 16"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg>Loaded<em>3</em></span>
+                        <span class="ui-win__nav"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5"/><path d="M5.5 5.5l5 5M10.5 5.5l-5 5"/></svg>Refused<em>1</em></span>
+                      </nav>
+                      <div class="ui-win__main">
+                        <div class="ui-win__cols" aria-hidden="true"><span>Plugin</span><span>Preflight</span><span>Status</span><span></span></div>
+                        <ul class="ui-win__rows">
+                          <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">BA</span><span class="ui-win__who">bandit</span><span class="ui-win__sub">tool, context, results dir</span><span class="ui-win__st is-done" data-st>loaded</span><span class="ui-win__age">12ms</span></li>
+                          <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="2">GR</span><span class="ui-win__who">grype</span><span class="ui-win__sub">tool missing — refuses loudly</span><span class="ui-win__st is-you" data-st>REFUSED</span><span class="ui-win__age">2ms</span></li>
+                          <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="3">SE</span><span class="ui-win__who">semgrep</span><span class="ui-win__sub">tool, context, results dir</span><span class="ui-win__st is-done" data-st>loaded</span><span class="ui-win__age">9ms</span></li>
+                          <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="4">CH</span><span class="ui-win__who">checkov</span><span class="ui-win__sub">tool, context, results dir</span><span class="ui-win__st is-done" data-st>loaded</span><span class="ui-win__age">14ms</span></li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+      <div class="grid">
+        <article class="card card--row card--diagram span-6">
+          <h3>Four scanners took settings and paths from the scanned tree</h3>
+          <p>The fix is proposed and in review.</p>
+          <p><a class="link" href="https://github.com/awslabs/automated-security-helper/pull/1284">#1284</a> <span class="muted">(open)</span></p>
+          <div class="panel" role="img" aria-label="A diagram of the fix proposed in pull request 1284: the scanned tree enters the scanner as files to scan only, and settings from the tree are refused">
+            <div class="dg" data-diagram='{"layout":"lanes","alt":"The proposed flow: the scanned tree goes into the scanner as files to scan only, and settings read from the tree are refused.","motion":{"pulse":"none"},"input":{"label":"Scanned tree","icon":"ui:folder-tree","kindCompact":"pill"},"core":{"label":"Scanner","icon":"ui:shield-check"},"lanes":[{"label":"Files to scan","icon":"ui:file-check","done":true,"sub":"input only","kindCompact":"pill"},{"label":"Settings","icon":"ui:octagon-x","sub":"refused","kindCompact":"pill"}]}'></div>
+          </div>
+        </article>
+        <article class="card card--row card--assets span-6">
+          <h3>Container images became first-class scan assets</h3>
+          <p>Image identity, engine-delegated fetch, and attribution in the report.</p>
+          <p><a class="link" href="https://github.com/awslabs/automated-security-helper/pull/1190">#1190</a> <span class="muted">(merged)</span></p>
+          <div class="panel panel--flush" role="img" aria-label="A grid of scan assets being read: three container images, their manifest, config and a layer archive">
+            <div class="stage stage--fade-b">
+              <div class="at-corner wide" style="--ay: 32px"><!-- --ax lives in CSS so the 1024
+                step can take effect (an inline value beats every media override) -->
+                <div class="ui ui-files" data-ui="files" data-reading="Scanning {n} of {total}" aria-hidden="true">
+                  <div class="ui-files__status"><span class="ui-dot"></span><span data-files-status>6 assets scanned</span></div>
+                  <ul class="ui-files__grid">
+                    <li class="ui-file is-done">
+                      <span class="ui-file__icon"><img data-icon="docker" src="/assets/icons/docker.svg" alt="" width="24" height="24" loading="lazy"></span>
+                      <span class="ui-file__name">app:v2.4</span>
+                      <span class="ui-file__kind">Image</span>
+                      <span class="ui-file__bar"><i></i></span>
+                      <span class="ui-file__check"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                    </li>
+                    <li class="ui-file is-done">
+                      <span class="ui-file__icon"><img data-icon="docker" src="/assets/icons/docker.svg" alt="" width="24" height="24" loading="lazy"></span>
+                      <span class="ui-file__name">base-alpine:3.19</span>
+                      <span class="ui-file__kind">Image</span>
+                      <span class="ui-file__bar"><i></i></span>
+                      <span class="ui-file__check"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                    </li>
+                    <li class="ui-file is-done">
+                      <span class="ui-file__icon"><img data-icon="docker" src="/assets/icons/docker.svg" alt="" width="24" height="24" loading="lazy"></span>
+                      <span class="ui-file__name">web:1.8</span>
+                      <span class="ui-file__kind">Image</span>
+                      <span class="ui-file__bar"><i></i></span>
+                      <span class="ui-file__check"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                    </li>
+                    <li class="ui-file is-done">
+                      <span class="ui-file__icon"><svg class="ui-file__glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.25 2.75h8L18.75 7.25v14H6.25z"/><path d="M14 2.75v4.75h4.75M9 12.5h6.5M9 15.5h6.5M9 18.5h4"/></svg></span>
+                      <span class="ui-file__name">config.json</span>
+                      <span class="ui-file__kind">Config</span>
+                      <span class="ui-file__bar"><i></i></span>
+                      <span class="ui-file__check"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                    </li>
+                    <li class="ui-file is-done">
+                      <span class="ui-file__icon"><svg class="ui-file__glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.25 2.75h8L18.75 7.25v14H6.25z"/><path d="M14 2.75v4.75h4.75M9 12.5h6.5M9 15.5h6.5M9 18.5h4"/></svg></span>
+                      <span class="ui-file__name">manifest.json</span>
+                      <span class="ui-file__kind">Digest</span>
+                      <span class="ui-file__bar"><i></i></span>
+                      <span class="ui-file__check"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                    </li>
+                    <li class="ui-file is-done">
+                      <span class="ui-file__icon"><svg class="ui-file__glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.25 2.75h8L18.75 7.25v14H6.25z"/><path d="M14 2.75v4.75h4.75M9 12.5h6.5M9 15.5h6.5M9 18.5h4"/></svg></span>
+                      <span class="ui-file__name">layers.tar</span>
+                      <span class="ui-file__kind">Layer</span>
+                      <span class="ui-file__bar"><i></i></span>
+                      <span class="ui-file__check"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section ground-inverse" id="record" style="--h: 1" data-moment="word-highlight" aria-labelledby="record-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="record-h">The record. <span class="muted">Read 2026-12-01.</span></h2>
+      </div>
+      <p class="mo-wh__text" aria-hidden="true">Four numbers, one <strong>public</strong> trail: the pull requests, the merged set, the contributor rank the default branch shows, and the span the work covers.</p>
+      <p class="sr-only">Four numbers, one <strong>public</strong> trail: the pull requests, the merged set, the contributor rank the default branch shows, and the span the work covers.</p>
+      <div class="grid grid--top">
+        <div class="span-3">
+          <p class="t-stat"><a href="https://github.com/search?q=repo%3Aawslabs%2Fautomated-security-helper+author%3Aawsmadi+type%3Apr&amp;type=pullrequests">669<span class="sr-only"> automated-security-helper pull requests</span></a></p>
+          <p>pull requests</p>
+        </div>
+        <div class="span-3">
+          <p class="t-stat"><a href="https://github.com/search?q=repo%3Aawslabs%2Fautomated-security-helper+author%3Aawsmadi+is%3Amerged&amp;type=pullrequests">426<span class="sr-only"> pull requests merged into automated-security-helper</span></a></p>
+          <p>merged</p>
+        </div>
+        <div class="span-3">
+          <p class="t-stat"><a href="https://github.com/awslabs/automated-security-helper/graphs/contributors">#1<span class="sr-only"> automated-security-helper contributor by default-branch commits</span></a></p>
+          <p>by default-branch commits</p>
+        </div>
+        <div class="span-3">
+          <p class="t-stat"><a href="https://github.com/search?q=repo%3Aawslabs%2Fautomated-security-helper+author%3Aawsmadi+type%3Apr&amp;type=pullrequests&amp;s=created&amp;o=asc">2024–2026<span class="sr-only">: the work spans 2024-08-12 to 2026-11-30</span></a></p>
+          <p>the work spans 2024-08-12 to 2026-11-30</p>
+        </div>
+      </div>
+      <p class="t-small muted record-note">5,228 commits authored across the repository&rsquo;s public branches; the method lives on the proof page.</p>
+      <p><a class="link" href="/proof/">See every number</a></p>
+    </div>
+  </section>
+
+  <section class="section" id="shipped" style="--h: 1" aria-labelledby="shipped-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="shipped-h">Also shipped. <span class="muted">4 merged pull requests.</span></h2>
+      </div>
+      <div class="grid grid--top">
+        <ul class="rows span-6">
+          <li>
+            <span class="rows__name"><a href="https://github.com/awslabs/automated-security-helper/pull/1224">Result pipeline moved onto polars frames</a></span>
+            <span class="rows__value">#1224 · <span class="muted">merged</span></span>
+          </li>
+          <li>
+            <span class="rows__name"><a href="https://github.com/awslabs/automated-security-helper/pull/1201">express mode fails closed without getuid; status answers with the bound socket</a></span>
+            <span class="rows__value">#1201 · <span class="muted">merged</span></span>
+          </li>
+          <li>
+            <span class="rows__name"><a href="https://github.com/awslabs/automated-security-helper/pull/1233">Config: dedup overrides and retired-name precedence</a></span>
+            <span class="rows__value">#1233 · <span class="muted">merged</span></span>
+          </li>
+          <li>
+            <span class="rows__name"><a href="https://github.com/awslabs/automated-security-helper/pull/1211">17 CI clusters cleared; PowerShell wrapper refuses drive- and root-relative paths</a></span>
+            <span class="rows__value">#1211 · <span class="muted">merged</span></span>
+          </li>
+        </ul>
+        <div class="frame span-6 start-7" data-visual role="img" aria-label="The surfaces this work shipped across: Python, Docker, PowerShell and GitHub">
+          <div class="ic-dark" style="display: grid; gap: var(--s-5); justify-items: center" aria-hidden="true">
+            <div class="ic-row" style="display: flex; flex-wrap: wrap">
+              <span class="ic-tile ic-tile--56"><img class="ic" data-icon="python" src="/assets/icons/python.svg" alt="" width="34" height="34" loading="lazy"></span>
+              <span class="ic-tile ic-tile--56"><img class="ic" data-icon="docker" src="/assets/icons/docker.svg" alt="" width="34" height="34" loading="lazy"></span>
+              <span class="ic-tile ic-tile--56"><img class="ic" data-icon="file:file-type-powershell" src="/assets/icons/powershell.svg" alt="" width="34" height="34" loading="lazy"></span>
+              <span class="ic-tile ic-tile--56"><img class="ic ic-ink" data-icon="github" src="/assets/icons/github.svg" alt="" width="34" height="33" loading="lazy"></span>
+            </div>
+            <p class="t-small muted" style="margin: 0">Python · Docker · PowerShell · GitHub</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer closing" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--type">
+      <div class="section-head"><h2 id="close-h">Next: the policy engine.</h2></div>
+      <a class="btn btn--primary" href="/work/cloudformation-guard/">See cloudformation-guard<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <a class="footer__mark" href="/"><span class="mark mark--initial" aria-hidden="true">a</span>awsmadi</a>
+          <p class="footer__lede">Systems architecture in public open source.</p>
+        </div>
+        <div class="span-2 start-9 footer__col"><h3>Work</h3><ul>
+          <li><a href="/work/automated-security-helper/">automated-security-helper</a></li>
+          <li><a href="/work/cloudformation-guard/">cloudformation-guard</a></li>
+          <li><a href="/work/cdk-toolchain/">CDK toolchain</a></li>
+          <li><a href="/work/nix-windows/">Nix on Windows</a></li>
+          <li><a href="/work/#verification">Verification tooling</a></li>
+          <li><a href="/work/#agents">AI-agent tooling</a></li>
+        </ul></div>
+        <div class="span-2 footer__col"><h3>Site</h3><ul>
+          <li><a href="/proof/">Proof</a></li>
+          <li><a href="/method/">Method</a></li>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/llms.txt">llms.txt</a></li>
+        </ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>awsmadi · &copy; 2026 Madison Hope Steiner · All opinions are my own.</span>
+        <span>A static site. No trackers, no cookies.</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script type="module" src="/assets/system.js"></script>
+<script type="module" src="/assets/nav-modal.js"></script>
+<script type="module" src="/assets/motion/motion.js"></script>
+<script type="module" src="/assets/layout/layout.js"></script>
+<script type="module" src="/assets/diagrams/mount.js"></script>
+</body>
+</html>

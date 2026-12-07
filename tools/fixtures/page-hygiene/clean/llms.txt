@@ -1,0 +1,3 @@
+# Text files are read for denylist terms only: encoded query links are what
+# machine readers want here.
+- https://github.com/search?q=author%3Aawsmadi+is%3Amerged&type=pullrequests

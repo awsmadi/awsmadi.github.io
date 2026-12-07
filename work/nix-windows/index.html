@@ -1,0 +1,577 @@
+<!doctype html>
+<html lang="en" data-type="software" data-radius="sharp" data-ground="sky" data-buttons="solid" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nix on Windows · Madison Hope Steiner (awsmadi)</title>
+<meta name="description" content="Porting Nix toward Windows: a minimal derivation builder, Winsock init, ATerm store paths, and CI that cross-builds every component. 11 merged into NixOS/nix.">
+<meta name="author" content="Madison Hope Steiner">
+<meta name="site-kind" content="software">
+<meta name="page-type" content="software">
+<link rel="canonical" href="https://awsmadi.github.io/work/nix-windows/">
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Nix on Windows · Madison Hope Steiner (awsmadi)">
+<meta property="og:description" content="Porting Nix toward Windows: a minimal derivation builder, Winsock init, ATerm store paths, and CI that cross-builds every component. 11 merged into NixOS/nix.">
+<meta property="og:url" content="https://awsmadi.github.io/work/nix-windows/">
+<meta property="og:site_name" content="awsmadi">
+<meta property="og:image" content="https://awsmadi.github.io/share.jpg">
+<meta property="og:image:width" content="1440">
+<meta property="og:image:height" content="900">
+<meta property="og:image:alt" content="Madison Hope Steiner — awsmadi. Systems architect, CISSP. Public open source.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Nix on Windows · Madison Hope Steiner (awsmadi)">
+<meta name="twitter:description" content="Porting Nix toward Windows: a minimal derivation builder, Winsock init, ATerm store paths, and CI that cross-builds every component. 11 merged into NixOS/nix.">
+<meta name="twitter:image" content="https://awsmadi.github.io/share.jpg">
+<meta name="twitter:image:alt" content="Madison Hope Steiner — awsmadi. Systems architect, CISSP. Public open source.">
+
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="sitemap" href="/sitemap.xml" type="application/xml">
+<meta name="theme-color" content="#101317">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://awsmadi.github.io/work/nix-windows/#page",
+      "url": "https://awsmadi.github.io/work/nix-windows/",
+      "name": "Nix on Windows · Madison Hope Steiner (awsmadi)",
+      "dateModified": "2026-12-07",
+      "isPartOf": { "@id": "https://awsmadi.github.io/#site" },
+      "breadcrumb": { "@id": "https://awsmadi.github.io/work/nix-windows/#breadcrumb" },
+      "about": [
+        { "@id": "https://awsmadi.github.io/#person" },
+        { "@type": "SoftwareSourceCode", "name": "nix", "codeRepository": "https://github.com/NixOS/nix" }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://awsmadi.github.io/work/nix-windows/#breadcrumb",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://awsmadi.github.io/" },
+        { "@type": "ListItem", "position": 2, "name": "Work", "item": "https://awsmadi.github.io/work/" },
+        { "@type": "ListItem", "position": 3, "name": "Nix on Windows", "item": "https://awsmadi.github.io/work/nix-windows/" }
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://awsmadi.github.io/#site",
+      "url": "https://awsmadi.github.io/",
+      "name": "awsmadi",
+      "alternateName": "Madison Hope Steiner",
+      "description": "Systems architect (CISSP) working in public open source: security tooling (automated-security-helper), policy as code (cloudformation-guard, aws-guard-rules-registry), infrastructure as code (jsii and the CDK toolchain), build systems (the Nix Windows port), verification tooling (turbo-lean), and AI-agent tooling (MCP servers).",
+      "author": { "@id": "https://awsmadi.github.io/#person" },
+      "publisher": { "@id": "https://awsmadi.github.io/#person" }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://awsmadi.github.io/#person",
+      "name": "Madison Hope Steiner",
+      "alternateName": ["awsmadi", "mh0pe"],
+      "url": "https://awsmadi.github.io/",
+      "description": "Systems architect (CISSP) working in public open source: security tooling (automated-security-helper), policy as code (cloudformation-guard, aws-guard-rules-registry), infrastructure as code (jsii and the CDK toolchain), build systems (the Nix Windows port), verification tooling (turbo-lean), and AI-agent tooling (MCP servers).",
+      "jobTitle": "Systems Architect",
+      "hasCredential": {
+        "@type": "EducationalOccupationalCredential",
+        "name": "CISSP",
+        "credentialCategory": "certification"
+      },
+      "knowsAbout": [
+        "systems architecture",
+        "security tooling",
+        "policy as code",
+        "infrastructure as code",
+        "build systems",
+        "verification tooling",
+        "AI-agent tooling",
+        "AWS CloudFormation",
+        "AWS CDK",
+        "jsii",
+        "Nix",
+        "Lean 4",
+        "Model Context Protocol",
+        "Rust",
+        "Python",
+        "TypeScript"
+      ],
+      "sameAs": [
+        "https://github.com/awsmadi",
+        "https://mh0pe.github.io/",
+        "https://github.com/mh0pe",
+        "https://www.linkedin.com/in/madisonhsteiner",
+        "https://www.credly.com/users/madisonhsteiner",
+        "https://www.codementor.io/@madisonsteiner",
+        "https://dev.to/mh0pe",
+        "https://hashnode.com/@mh0pe",
+        "https://hackernoon.com/u/mh0pe",
+        "https://daily.dev/mh0pe"
+      ]
+    }
+  ]
+}
+</script>
+
+<link rel="preload" href="/assets/fonts/fraunces-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/figtree-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/jetbrains-mono-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* self-hosted latin subsets of the dealt pairing; no third-party request */
+@font-face {
+  font-family: "Fraunces";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("/assets/fonts/fraunces-latin-var.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Figtree";
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url("/assets/fonts/figtree-latin-var.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-weight: 400 500;
+  font-display: swap;
+  src: url("/assets/fonts/jetbrains-mono-latin-var.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+</style>
+<link rel="stylesheet" href="/assets/system.css">
+<link rel="stylesheet" href="/assets/ui/cards.css">
+<link rel="stylesheet" href="/assets/motion/motion.css">
+<link rel="stylesheet" href="/assets/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="/assets/layout/layout.css">
+<link rel="stylesheet" href="/assets/icons/icon.css">
+<style>
+:root {
+  --p-bg: #101317; --p-surface: #171b21; --p-ink: #e9ecf1; --p-muted: #9ba5b1;
+  --p-accent: #e3a84e; --p-accent-ink: #101317; --p-action: #e3a84e; --p-action-ink: #101317;
+  --p-inv-bg: #e9ecf1; --p-inv-surface: #d8dbe0; --p-inv-ink: #101317; --p-inv-muted: #595c61;
+  --p-inv-accent: #101317; --p-inv-accent-ink: #e9ecf1; --p-inv-action: #101317; --p-inv-action-ink: #e9ecf1;
+  --font-display: "Fraunces", Georgia, serif;
+  --font-text: "Figtree", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 400;
+  --display-tracking: -0.02em;
+  --display-tracking-xl: -0.028em;
+  --display-axes: 'SOFT' 30, 'WONK' 0;
+}
+</style>
+<link rel="stylesheet" href="/assets/ui/base.css">
+<link rel="stylesheet" href="/assets/ui/notify/fragment.css">
+<link rel="stylesheet" href="/assets/ui/terminal-run/fragment.css">
+<link rel="stylesheet" href="/assets/diagrams/diagram.css">
+<link rel="stylesheet" href="/site.css">
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script src="/assets/backgrounds/backgrounds.js"></script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="/assets/moments/moments.js">
+<link rel="modulepreload" href="/assets/moments/lib.js">
+<link rel="modulepreload" href="/assets/moments/word-highlight/moment.js">
+<style>
+/* page CSS: inside visuals, the hero frame's ground, and the row lists' tap-size room */
+.hero__media {
+  --bg: var(--ground-bg); --surface: var(--ground-surface); --card: var(--ground-surface);
+  --ink: var(--ground-ink); --muted: var(--ground-muted);
+  background:
+    radial-gradient(70% 60% at 18% 12%, color-mix(in oklab, var(--ground-surface) 80%, white), transparent 70%),
+    radial-gradient(60% 50% at 90% 100%, color-mix(in oklab, var(--ground-bg) 80%, var(--ground-accent)), transparent 70%),
+    var(--ground-bg);
+}
+.hero__media::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .22; mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .3 0 0 0 0 .3 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+.hero__proof { font-size: var(--t-small); color: var(--muted); }
+/* the desktop headline balances its lines and holds "an open-source" together: balance alone
+   ties between a break after "open-" and one after "open-source" (same longest line), so the
+   span pins it. A phone wraps naturally ("Nix on Windows, an / open-source port.", two lines);
+   the pinned span there would cost the hero a third headline line and the terminal its foot */
+@media (min-width: 1024px) {
+  .hero__text h1 { text-wrap: balance; }
+  .h1-nb { white-space: nowrap; }
+}
+/* the hero terminal's last column holds target names ("mingw-w64 (big COFF)"), wider than the stock
+   48px slot; the path column keeps its natural width and yields first, inside the panel, never past it */
+.hero__media .ui-term__t { width: auto; max-width: none; }
+.hero__media .ui-term__path { flex: 0 1 auto; }
+.hero__media .ui-panel { max-width: 100%; }
+/* the port list: each receipt link is a 44px target, each row has air for its lines */
+#port .rows > li { padding-block: var(--s-5); }
+#port .rows > li:first-child { padding-top: 0; }
+#port .rows__value a { display: inline-flex; align-items: center; min-height: 44px; }
+#port .port-intro { max-width: 68ch; margin-bottom: var(--s-6); }
+/* the port diagrams sit on lit sky panels (the hero window's own ground), take the ground's
+   tokens, rest (no transition, no pulse), and their captions wrap inside their tiles */
+#port .panel { --p-h: 420px; --bg: var(--ground-bg); --surface: var(--ground-surface); --card: var(--ground-surface); --ink: var(--ground-ink); --muted: var(--ground-muted); }
+#port .dg { --dg-muted: var(--ground-ink); }
+#port .dg, #port .dg * { transition: none !important; animation: none !important; }
+#port .dg-node.is-hit { border-color: var(--dg-border); box-shadow: var(--dg-shadow); }
+#port .dg .dg-cap, #port .dg .dg-cap__l, #port .dg .dg-cap__s { white-space: normal; }
+/* each screen's ledger fills its column: the slack spreads between the rows instead of pooling
+   as a dead block above the screen boundary */
+@media (min-width: 1024px) {
+  #port .group .grid--top > .span-5 { display: flex; flex-direction: column; align-self: stretch; min-height: 0; }
+  #port .group .grid--top > .span-5 > .rows { flex: 1 1 auto; display: grid; align-content: space-between; }
+  #port > .wrap > .grid--top > .rows.span-5 { align-self: stretch; display: grid; align-content: space-between; }
+  /* the diagram panel runs the full first row beside its four-row list (its rows ran ~80px past
+     the panel's foot) and the diagram rides the panel's middle */
+  #port .group .grid--top > .panel { align-self: stretch; height: auto; display: flex; }
+  #port .group .grid--top > .panel .dg { margin: auto; }
+}
+/* the record: the figures are 44px targets; the stat row takes the band's middle, so the band's
+   air above the footer matches the gap outside it; the open-half line is the band's statement */
+#record .wrap > .grid { flex: 1 1 auto; align-content: center; }
+#record .t-stat a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; }
+#record .record-note { margin-top: var(--s-6); max-width: 68ch; }
+#record .mo-wh__text { font-size: clamp(20px, 1.7vw, 24px); line-height: 1.5; margin-top: var(--s-4); max-width: 60ch; }
+/* the terminal's summary line wraps instead of running out of the window's right edge */
+.hero__media .ui-term__done { height: auto; min-height: 20px; flex-wrap: wrap; white-space: normal; }
+.hero__media .ui-term__done .ui-term__dim { flex: 1 1 100%; overflow: visible; white-space: normal; }
+/* desktop composition. The second screen mirrors the first (visual left, ledger right), so the
+   g2 seam no longer falls between the fourth and fifth rows of what read as one ledger: each
+   column crosses the seam from list to visual, the way adjacent sections do. The record band
+   spreads its air evenly between heading, stats, note and statement instead of pooling it in
+   two voids. The close's words and button sit on the band's foot, so the air lives above them
+   rather than as a dead strip over the footer links; the button sizes to its label. The hero
+   terminal rides just above the window's middle instead of leaving the band under it empty. */
+@media (min-width: 1024px) {
+  /* the 44px tap boxes center the value text 10px under the name's first line; baseline ties them */
+  #port .rows > li { align-items: baseline; }
+  #port > .wrap > .grid--top > .rows.span-5 { grid-column: 7 / -1; grid-row: 1; }
+  /* the CI diagram's panel runs the full row beside its six-row list, mirrored to the first
+     screen (visual left, ledger right), and the diagram rides the panel's middle */
+  #port > .wrap > .grid--top > .panel { grid-column: 1 / span 6; grid-row: 1; align-self: stretch; height: auto; display: flex; }
+  #port > .wrap > .grid--top > .panel .dg { margin: auto; }
+  #record .wrap { justify-content: space-between; }
+  #record .wrap > .grid { flex: 0 0 auto; align-content: start; }
+  /* the close keeps the kit's full-width action: flex-end opened a 240px void above the words (54%
+     empty at 1440), and the narrowed button alone read 53% on the sibling pages' identical footers */
+  .hero__media .stage > .at-rise { top: calc(50% - 24px); translate: 0 -50%; }
+}
+/* the close keeps its stock vertical shape and the kit's full-width button: centring the pair,
+   and a fit-content button, each tripped the footer's empty-area ceiling at 1440 */
+/* on the short-laptop band the two-screen section keeps inside its screens: tighter rows, a
+   shallower panel and frame */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  #port .rows > li { padding-block: var(--s-4); }
+  #port .panel { --p-h: 360px; }
+}
+/* stacked splits keep the section's own gap between text and visual, and shallower frames, so the
+   two-screen section stays exactly two screens and its rhythm holds down the page */
+@media (min-width: 640px) and (max-width: 1023px) {
+  #port .grid--top > .panel { margin-top: var(--s-7); }
+  #port .rows > li { padding-block: var(--s-4); }
+  #port .panel { --p-h: 280px; }
+}
+/* stacked, the hero keeps the window alone: the float's facts are the list's first rows */
+@media (max-width: 1023px) {
+  .hero__media .ly-float { display: none; }
+}
+@media (max-width: 639px) {
+  .hero__media .ui-term__head .ui-chip { display: none; }
+  /* the third check line's target ("mingw-w64 (big COFF)") squeezed the path into an ellipsis at
+     390 (measured 86px of 148): the path keeps its width, the target wraps between its tokens
+     onto a second right-aligned line, and the blank spacer row gives that line back, so the
+     terminal keeps its height and the hero its one screen */
+  .hero__media .ui-term__log { height: auto; min-height: 20px; }
+  .hero__media .ui-term__path { flex: 0 0 auto; }
+  .hero__media .ui-term__log .ui-term__t { flex: 1 1 auto; white-space: normal; }
+  .hero__media .ui-term__gap { display: none; }
+  /* the phone hero keeps a long h1 inside its screen: a tighter gap over the window, a short foot,
+     and the window may give up a line of air before anything leaves the screen */
+  .hero--split .hero__grid { row-gap: var(--s-4); }
+  .hero--split { --hpadb: 8px; }
+  .hero--split .hero__media { min-height: 216px; }
+  #port .rows > li { padding-block: var(--s-3); }
+  #port .panel { --p-h: 300px; }
+  /* the CI panel keeps the port inside its two phone screens: its four-row vertical flow needs
+     ~212px, not the kit's 300px vertical-diagram floor, and the two ledgers give back one step
+     of row air; --dg-min still grows the panel if the drawing ever needs more */
+  #port > .wrap > .grid--top > .panel { --p-h: 220px; min-height: max(var(--p-h), var(--dg-min, 0px)); }
+  /* the stats sit two by two under the heading on a phone, so the band's figures and the closing
+     heading never stand whole on one screen together */
+  #record .wrap > .grid { align-content: start; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #record .wrap > .grid > div { grid-column: span 1; }
+}
+/* Windows High Contrast: the surfaces whose separation is background fill alone get a
+   CanvasText hairline. The link underline is site-wide and lives in /site.css. */
+@media (forced-colors: active) {
+  .hero__media, .frame, .panel, .ly-float, .ui-panel { border: 1px solid CanvasText; }
+}
+/* no phone action bar on this site: the nav button moves into the open sheet, as it would with one */
+@media (max-width: 639px) {
+  .nav:not(.is-open) .nav__actions { display: none; }
+  .nav:not(.is-open) .nav__actions + .nav__toggle { margin-left: auto; }
+  /* the footer wordmark's initial tile put the text 21px off the page margin at 390 (the tile
+     itself sat on it); on a phone the word alone carries the mark and starts on the line */
+  .footer__mark .mark { display: none; }
+  /* the footer's link columns: 5/7 on a phone, as on the sibling pages — the kit's even split
+     wraps "automated-security-helper" mid-name in a 165px column (the old span-6 rule here was
+     dead anyway: the kit sets the same split with a stronger selector) */
+  #contact .footer__col { grid-column: span 5; }
+  #contact .footer__col.start-9 { grid-column: span 7; }
+  /* the two category rows make the Work column six 44px rows against Site's four and push the
+     one-screen footer 8-79px past its screen multiple at 390: the footer's own phone gaps
+     return the height (proof/method's phone values where they set one, the rest one or two
+     steps down the 4/8 scale); the landing's two-screen g2m footer is left as it is */
+  #contact:not(.g2m) > .wrap { row-gap: var(--s-6); }
+  #contact:not(.g2m) .closing__cta { gap: var(--s-4); }
+  #contact:not(.g2m) .closing__links { gap: var(--s-4); }
+  #contact:not(.g2m) .closing__links > .grid { row-gap: var(--s-4); }
+  #contact:not(.g2m) .footer__col h3 { margin-bottom: var(--s-2); }
+  #contact:not(.g2m) .closing__links .stack-4 > * + * { margin-top: var(--s-2); }
+  #contact:not(.g2m) .footer__legal { padding-top: var(--s-3); gap: var(--s-2) var(--s-6); }
+}
+</style>
+</head>
+<body class="bg-topglow">
+
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="nav__logo" href="/"><span class="mark mark--initial" aria-hidden="true">a</span>awsmadi</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item">
+        <a class="nav__link" href="/work/" aria-current="page">Work <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav__menu">
+          <div class="wrap grid">
+            <div class="menu-col span-3">
+              <p class="t-label">AWS projects</p>
+              <a href="/work/automated-security-helper/">automated-security-helper<span>One CLI for a suite of scanners</span></a>
+              <a href="/work/cloudformation-guard/">cloudformation-guard<span>Hunts evaluator bugs</span></a>
+            </div>
+            <div class="menu-col span-3">
+              <p class="t-label">Toolchain and ports</p>
+              <a href="/work/cdk-toolchain/">CDK toolchain<span>jsii, diff and hotswap fixes</span></a>
+              <a href="/work/nix-windows/">Nix on Windows<span>The Windows port of Nix</span></a>
+            </div>
+            <div class="menu-col span-3">
+              <p class="t-label">Verification and agents</p>
+              <a href="/work/#verification">Verification tooling<span>turbo-lean, for Lean 4</span></a>
+              <a href="/work/#agents">AI-agent tooling<span>MCP servers and agents</span></a>
+            </div>
+            <a class="menu-card span-3 start-10" href="/work/automated-security-helper/">
+              <div class="panel">
+                <div class="stage stage--fade-br">
+                  <div class="at-corner" style="--ax: 20px; --ay: 24px">
+                    <div class="ui ui-notify" data-ui="notify" aria-hidden="true">
+                      <ul class="ui-notify__list" data-notify-list>
+                        <li class="ui-note"><span class="ui-note__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M8 2.5v7M5 6.5l3 3 3-3"/></svg></span><span class="ui-note__text"><span class="ui-note__title">Digest 9c41f2 broken<time datetime="2026-12-01">now</time></span><span class="ui-note__body">The code S-104 excused has changed</span></span></li>
+                        <li class="ui-note"><span class="ui-note__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg></span><span class="ui-note__text"><span class="ui-note__title">Suppression S-104 expired<time datetime="2026-12-01">now</time></span><span class="ui-note__body">The finding returns to the report</span></span></li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <span class="t-card">From PR #1237</span>
+              <span class="t-small muted">A suppression dies with the code it excused</span>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="nav__item"><a class="nav__link" href="/proof/">Proof</a></div>
+      <div class="nav__item"><a class="nav__link" href="/method/">Method</a></div>
+      <div class="nav__item"><a class="nav__link" href="/#elsewhere">Elsewhere</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary" rel="me" href="https://github.com/awsmadi">Open GitHub profile</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero hero--split" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text grid hero__grid">
+      <div class="hero__text span-5">
+        <h1 id="hero-h">Nix on Windows, <span class="h1-nb">an open-source</span> port.</h1>
+        <p class="hero__lead">Nix assumed a Unix-shaped world. This stream gives it a Windows one: a real derivation builder, working sockets and environment, and CI that proves every component cross-builds.</p>
+        <div class="btn-row">
+          <a class="btn btn--primary" href="https://github.com/search?q=repo%3ANixOS%2Fnix+author%3Aawsmadi+is%3Amerged&amp;type=pullrequests">See the merged PRs<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+          <a class="btn btn--secondary" href="https://github.com/NixOS/nix">Open the repository</a>
+        </div>
+        <p class="hero__proof"><a class="link" href="https://github.com/search?q=repo%3ANixOS%2Fnix+author%3Aawsmadi+is%3Amerged&amp;type=pullrequests">11 merged pull requests</a>. Read 2026-12-01.</p>
+      </div>
+      <div class="hero__media span-6 start-7" role="img" aria-label="A CI log where libutil, libstore and libcmd cross-build for mingw-w64 and a hello derivation builds with the minimal Windows builder">
+        <div class="stage">
+          <div class="at-rise fit" style="--fit-max: 520px; --ax: 42px; --ay: 56px; --ay-sm: 24px">
+            <div class="ui ui-panel ui-term" data-ui="terminal-run" aria-hidden="true">
+              <div class="ui-term__head">
+                <span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="ui-term__title">nix &mdash; ci</span>
+                <span class="ui-spacer"></span>
+                <span class="ui-chip ui-chip--plain">components 12</span>
+                <span class="ui-chip ui-chip--plain">targets 3</span>
+              </div>
+              <div class="ui-term__screen" data-term-screen>
+                <div class="ui-term__track" data-term-track>
+                  <div class="ui-term__ln ui-term__cmd"><span class="ui-term__cwd">~/<span class="ui-term__up">src/</span>nix</span><span class="ui-term__sig">$</span><span class="ui-term__typed" data-term-cmd>nix build .#nix-windows</span></div>
+                  <div class="ui-term__ln ui-term__log" data-term-out data-term-step><svg class="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg><span class="ui-term__path">cross-build: libutil</span><span class="ui-term__n">ok</span><span class="ui-term__t">mingw-w64</span></div>
+                  <div class="ui-term__ln ui-term__log" data-term-out data-term-step><svg class="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg><span class="ui-term__path">cross-build: libstore</span><span class="ui-term__n">ok</span><span class="ui-term__t">mingw-w64</span></div>
+                  <div class="ui-term__ln ui-term__log" data-term-out data-term-step><svg class="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg><span class="ui-term__path">cross-build: libcmd</span><span class="ui-term__n">ok</span><span class="ui-term__t">mingw-w64 (big COFF)</span></div>
+                  <div class="ui-term__ln ui-term__gap" data-term-out aria-hidden="true"></div>
+                  <div class="ui-term__ln ui-term__done" data-term-out data-term-done><span class="ui-term__ok"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.3 2.4 2.4 4.6-5"/></svg></span><b>derivation: hello.drv</b><span class="ui-term__dim">built &mdash; minimal Windows builder</span></div>
+                  <div class="ui-term__ln ui-term__cmd" data-term-next><span class="ui-term__cwd">~/<span class="ui-term__up">src/</span>nix</span><span class="ui-term__sig">$</span><span class="ui-term__typed"></span><i class="ui-term__caret" aria-hidden="true"></i></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="ly-float" aria-hidden="true">
+          <div class="ly-float__row"><span class="ly-live">merged</span><span>#16368</span></div>
+          <div class="ly-float__title">CI cross-builds all Windows components</div>
+        </div>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="section g2" id="port" style="--hm: 2" aria-labelledby="port-h">
+    <div class="wrap">
+      <div class="group">
+        <div class="section-head">
+          <h2 id="port-h">What the port needed</h2>
+        </div>
+        <div class="grid grid--top">
+          <div class="span-5">
+            <p class="port-intro">Each piece is small and testable; together they move the boundary of where Nix runs.</p>
+            <ul class="rows">
+              <li>
+                <span class="rows__name">A minimal derivation builder for Windows</span>
+                <span class="rows__value"><a href="https://github.com/NixOS/nix/pull/16347">merged · #16347</a></span>
+              </li>
+              <li>
+                <span class="rows__name">Winsock initialized before any socket use</span>
+                <span class="rows__value"><a href="https://github.com/NixOS/nix/pull/16342">merged · #16342</a></span>
+              </li>
+              <li>
+                <span class="rows__name">A Windows store directory in the ATerm format</span>
+                <span class="rows__value"><a href="https://github.com/NixOS/nix/pull/16343">merged · #16343</a></span>
+              </li>
+              <li>
+                <span class="rows__name">Environment-variable accessors fixed for the Win32 process block</span>
+                <span class="rows__value"><a href="https://github.com/NixOS/nix/pull/16345">merged · #16345,</a> <a href="https://github.com/NixOS/nix/pull/16354">#16354</a></span>
+              </li>
+            </ul>
+          </div>
+          <div class="panel span-6 start-7" role="img" aria-label="libutil, libstore and libcmd cross-build for mingw-w64, and the minimal Windows builder builds hello.drv">
+            <div class="dg" data-diagram='{"layout":"fanin","alt":"libutil, libstore and libcmd cross-build for mingw-w64, and the minimal Windows builder builds hello.drv.","motion":{"pulse":"none"},"ground":"none","sources":[{"label":"libutil","kindCompact":"pill"},{"label":"libstore","kindCompact":"pill"},{"label":"libcmd","kindCompact":"pill"}],"target":{"label":"mingw-w64","kind":"pill","kindCompact":"pill"},"then":[{"label":"hello.drv","icon":"si:nixos","kindCompact":"pill"}]}'></div>
+          </div>
+        </div>
+      </div>
+      <div class="grid grid--top">
+        <ul class="rows span-5">
+          <li>
+            <span class="rows__name">Big COFF objects enabled for every Windows target</span>
+            <span class="rows__value"><a href="https://github.com/NixOS/nix/pull/16367">merged · #16367</a></span>
+          </li>
+          <li>
+            <span class="rows__name">CI cross-builds all Windows components</span>
+            <span class="rows__value"><a href="https://github.com/NixOS/nix/pull/16368">merged · #16368</a></span>
+          </li>
+          <li>
+            <span class="rows__name">closeOnExec made portable</span>
+            <span class="rows__value"><a href="https://github.com/NixOS/nix/pull/16449">merged · #16449</a></span>
+          </li>
+          <li>
+            <span class="rows__name">SSL_CERT_FILE warns instead of dying when not absolute</span>
+            <span class="rows__value"><a href="https://github.com/NixOS/nix/pull/16364">merged · #16364</a></span>
+          </li>
+          <li>
+            <span class="rows__name">Uppercase proxy variable names fixed in libcmd</span>
+            <span class="rows__value"><a href="https://github.com/NixOS/nix/pull/16355">merged · #16355</a></span>
+          </li>
+          <li>
+            <span class="rows__name">Derived test SetUp guarded against a skipped base</span>
+            <span class="rows__value"><a href="https://github.com/NixOS/nix/pull/16344">merged · #16344</a></span>
+          </li>
+        </ul>
+        <div class="panel span-6 start-7" role="img" aria-label="CI builds the Windows components from NixOS/nix in two parallel lanes: crossBuild produces nix-everything for x86_64-w64-mingw32 with big COFF objects enabled, and nix-util-tests builds and then runs">
+          <div class="dg" data-diagram='{"layout":"lanes","orient":"v","alt":"From NixOS/nix, one CI job builds two attributes in parallel: crossBuild, which produces nix-everything for x86_64-w64-mingw32, and nix-util-tests, which then runs.","motion":{"pulse":"none"},"ground":"none","input":{"label":"NixOS/nix","icon":"si:nixos","kindCompact":"pill"},"core":{"label":"CI","icon":"github","kind":"pill","kindCompact":"pill"},"lanes":[[{"label":"crossBuild","meta":"-Wa,-mbig-obj"},{"label":"nix-everything","meta":"x86_64-w64-mingw32","done":true}],[{"label":"nix-util-tests"},{"label":"tests run","done":true}]]}'></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section ground-inverse" id="record" style="--h: 1" data-moment="word-highlight" aria-labelledby="record-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="record-h">The record in NixOS/nix</h2>
+      </div>
+      <div class="grid">
+        <div class="span-3">
+          <p class="t-stat"><a href="https://github.com/search?q=repo%3ANixOS%2Fnix+author%3Aawsmadi+type%3Apr&amp;type=pullrequests">23<span class="sr-only"> NixOS/nix pull requests</span></a></p>
+          <p>pull requests</p>
+        </div>
+        <div class="span-3">
+          <p class="t-stat"><a href="https://github.com/search?q=repo%3ANixOS%2Fnix+author%3Aawsmadi+is%3Amerged&amp;type=pullrequests">11<span class="sr-only"> NixOS/nix pull requests merged</span></a></p>
+          <p>merged</p>
+        </div>
+        <div class="span-3">
+          <p class="t-stat"><a href="/proof/#method">83<span class="sr-only"> commits across public branches</span></a></p>
+          <p>commits across public branches</p>
+        </div>
+        <div class="span-3">
+          <p class="t-stat"><a href="https://github.com/search?q=repo%3ANixOS%2Fnix+author%3Aawsmadi+type%3Apr+created%3A2026-08-01..2026-09-30&amp;type=pullrequests">2026<span class="sr-only">: the stream ran August to September 2026</span></a></p>
+          <p>the stream ran August to September 2026</p>
+        </div>
+      </div>
+      <p class="t-small muted record-note">Read on 2026-12-01. Each PR figure opens the live query that produces it, and the open half is on <a href="https://github.com/search?q=repo%3ANixOS%2Fnix+author%3Aawsmadi+type%3Apr+is%3Aopen&amp;type=pullrequests">the open-PR search</a>; the commit count and its counting method live on the proof page.</p>
+      <p class="mo-wh__text" aria-hidden="true">The <strong>open</strong> half of the stream &mdash; recursive Nix, network isolation, UNC paths, store deletion through directory handles &mdash; is in review.</p>
+      <p class="sr-only">The <strong>open</strong> half of the stream &mdash; recursive Nix, network isolation, UNC paths, store deletion through directory handles &mdash; is in review.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="footer closing" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--type">
+      <div class="section-head"><h2 id="close-h">Back to the record.</h2></div>
+      <a class="btn btn--primary" href="/proof/">Read the proof<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <a class="footer__mark" href="/"><span class="mark mark--initial" aria-hidden="true">a</span>awsmadi</a>
+          <p class="footer__lede">Systems architecture in public open source.</p>
+        </div>
+        <div class="span-2 start-9 footer__col"><h3>Work</h3><ul>
+          <li><a href="/work/automated-security-helper/">automated-security-helper</a></li>
+          <li><a href="/work/cloudformation-guard/">cloudformation-guard</a></li>
+          <li><a href="/work/cdk-toolchain/">CDK toolchain</a></li>
+          <li><a href="/work/nix-windows/">Nix on Windows</a></li>
+          <li><a href="/work/#verification">Verification tooling</a></li>
+          <li><a href="/work/#agents">AI-agent tooling</a></li>
+        </ul></div>
+        <div class="span-2 footer__col"><h3>Site</h3><ul>
+          <li><a href="/proof/">Proof</a></li>
+          <li><a href="/method/">Method</a></li>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/llms.txt">llms.txt</a></li>
+        </ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>awsmadi · &copy; 2026 Madison Hope Steiner · All opinions are my own.</span>
+        <span>A static site. No trackers, no cookies.</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script type="module" src="/assets/system.js"></script>
+<script type="module" src="/assets/nav-modal.js"></script>
+<script type="module" src="/assets/motion/motion.js"></script>
+<script type="module" src="/assets/layout/layout.js"></script>
+<script type="module" src="/assets/diagrams/mount.js"></script>
+</body>
+</html>

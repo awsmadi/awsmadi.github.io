@@ -1,0 +1,2 @@
+# Text files are read for denylist terms (case-insensitively).
+- https://example.com/DENIED-SAMPLE-TERM

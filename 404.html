@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en" data-type="software" data-radius="sharp" data-buttons="solid">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Not found · awsmadi</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#101317">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
+<style>
+@font-face {
+  font-family: "Fraunces";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("/assets/fonts/fraunces-latin-var.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Figtree";
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url("/assets/fonts/figtree-latin-var.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-weight: 400 500;
+  font-display: swap;
+  src: url("/assets/fonts/jetbrains-mono-latin-var.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+</style>
+<link rel="stylesheet" href="/assets/system.css">
+<link rel="stylesheet" href="/assets/ui/cards.css">
+<link rel="stylesheet" href="/assets/ui/base.css">
+<link rel="stylesheet" href="/assets/ui/terminal-run/fragment.css">
+<link rel="stylesheet" href="/site.css">
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="/assets/moments/moments.js">
+<link rel="modulepreload" href="/assets/moments/lib.js">
+<link rel="modulepreload" href="/assets/moments/counter-rolls/moment.js">
+<style>
+:root {
+  --p-bg: #101317; --p-surface: #171b21; --p-ink: #e9ecf1; --p-muted: #9ba5b1;
+  --p-accent: #e3a84e; --p-accent-ink: #101317; --p-action: #e3a84e; --p-action-ink: #101317;
+  --p-inv-bg: #e9ecf1; --p-inv-surface: #d8dbe0; --p-inv-ink: #101317; --p-inv-muted: #595c61;
+  --p-inv-accent: #101317; --p-inv-accent-ink: #e9ecf1; --p-inv-action: #101317; --p-inv-action-ink: #e9ecf1;
+  --font-display: "Fraunces", Georgia, serif;
+  --font-text: "Figtree", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 400;
+  --display-tracking: -0.02em;
+  --display-tracking-xl: -0.028em;
+  --display-axes: 'SOFT' 30, 'WONK' 0;
+}
+/* the 404 is the page's one section, a hero: the message splits with the refusal it shows,
+   and the page's legal line sits on the grid's second row (no separate band on a dead end) */
+.nf { min-height: 100svh; display: flex; flex-direction: column; padding-top: var(--nav, 72px); }
+/* the kit's section padding puts 72px under the wrap, so the legal line sits ~104px off the page
+   edge. Removing it (tried 2026-12-03) pushed the freed air into the flexible middle and the
+   checker read a hole and an empty-area FAIL there, so the stock foot stands */
+/* the wrap fills the screen's leftover exactly: the split pair centres in it and the legal line
+   pins to the section's foot (the dead band under it was the review's one composition note) */
+.nf > .wrap { display: flex; flex-direction: column; flex: 1 1 auto; padding-bottom: var(--s-6, 32px); }
+.nf > .wrap > .hero-text { margin-block: auto; }
+.nf h1 { font: var(--display-weight) clamp(40px, 5vw, 72px)/1.08 var(--font-display); letter-spacing: var(--display-tracking); margin: var(--s-4) 0 0; }
+.nf .t-label { color: var(--p-accent); }
+.nf p { max-width: 54ch; }
+.nf .nf-line { margin-top: var(--s-5); color: var(--p-muted); font-size: var(--t-lead, 20px); line-height: 1.5; }
+.nf .btn-row { margin-top: var(--s-6); }
+/* the art: the terminal on its own quiet surface (a solid shifted ground, no glow) */
+.nf-art { background: var(--p-surface); border: 1px solid rgb(255 255 255 / .06); border-radius: var(--r-lg, 12px);
+  display: grid; place-items: center; padding: var(--s-6); }
+/* the terminal scales up and the panel hugs it at every width: the old fixed 460px frame held a
+   440px window with ~135px of empty surface above and below and ~90px each side (both blind
+   reviewers' numbers), reading as a hollow box, and the 400px floor below 1280 held 100-150px of
+   the same empty surface (measured at 1024 and 768); the window carries the panel's height, and
+   the freed height is what fits the dealt stat row inside the one-screen hero (SR-1) */
+.nf-art .ui { width: min(440px, 100%); }
+@media (min-width: 1280px) {
+  /* the 48px mat stands: thinning it to 32 (tried 2026-12-03) read FAIL on the hero's empty-area */
+  .nf-art { min-height: 0; padding: var(--s-7); }
+  .nf-art .ui { width: min(532px, 100%); }
+}
+/* the last column holds "no such page", wider than the stock time slot (the landing's own fix);
+   it keeps one right-aligned treatment at every width */
+.nf-art .ui-term__t { width: auto; margin-left: auto; text-align: right; }
+/* the dim annotation tier sits one step above the muted floor for small mono on the dark panel */
+.nf-art .ui-term__dim { color: color-mix(in oklab, var(--p-muted) 35%, var(--p-ink)); }
+/* narrow widths: the done line wraps instead of running out of the panel (the landing's rule) */
+@media (max-width: 1024px) {
+  .nf-art .ui-term__done { height: auto; min-height: 20px; flex-wrap: wrap; white-space: normal; }
+  .nf-art .ui-term__done .ui-term__dim { flex: 1 1 100%; overflow: visible; white-space: normal; }
+}
+.nf-legal { margin-top: var(--s-7); font-size: 14px; color: var(--p-muted); max-width: none; }
+.nf-legal span { display: block; margin-top: 2px; }
+/* the dealt moment (counter-rolls, history.json seed 7cb2b2ba) merges into the section as its last
+   row (moments.md), so the 404 stays one section: three of the site's own counts under the split
+   pair. The row lives inside .hero-text, because the hero's .wrap may hold one .hero-text and one
+   strip only (SR-6; the legal footer is the strip). Cells on the kit's gutter, the stat row's
+   border-top at the demo's own inset (--s-4) */
+.nf-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-5) var(--gutter); margin-top: var(--s-4); }
+.nf-stats > div { border-top: 1px solid var(--line); padding-top: var(--s-4); display: grid; gap: var(--s-1); align-content: start; }
+.nf-stats p { margin: 0; }
+/* the odometer digits wear a metrics-trimmed alias of the page's Fraunces face. The cut-text
+   leak was the font, not the clip: Fraunces's ascent+descent measure 1.237em (47px at the 38px
+   stat size; Figtree 1.21, JetBrains Mono 1.32, so no family swap closes it), and at the
+   column's line-height 1 each digit's text box ran ~0.12em past its 1em window though none of
+   its ink did. The alias pins ascent+descent to 100% of the em, split 84.213/15.787 so the
+   baseline stays at its measured 0.8421em and the glyphs do not move; the text box is then
+   exactly the 1em window and the kit's own overflow:hidden clip stands. The overflow-y:auto
+   scroller that stood here before also excused the overlap but is ruled out: Chrome makes a
+   scroller with no focusable children keyboard-focusable, which put three invisible tab stops
+   inside this aria-hidden markup */
+@font-face {
+  font-family: "Fraunces Stat";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("/assets/fonts/fraunces-latin-var.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  ascent-override: 84.213%;
+  descent-override: 15.787%;
+  line-gap-override: 0%;
+}
+.nf-stats .t-stat { font-family: "Fraunces Stat", var(--font-display); }
+@media (max-width: 899px) {
+  .nf-art { margin-top: var(--s-6); }
+}
+@media (max-width: 639px) {
+  /* the ring tightens on a phone: 16px of outer surface spent on a hollow border read as double
+     framing; the terminal takes the card */
+  .nf-art { min-height: 0; padding: 10px; margin-top: var(--s-3); }
+  /* the stats become one bordered list, each row on the page's own 12 columns: the cell spans L to
+     R, so its tracks sit on the page's lines; the caption takes columns 1-9 (starting on L) and
+     the figure 10 to the end, left-aligned, at the kit's own phone stat size (26px). The layout
+     check measures every block's start against L, R and the 12 column lines, and the receipt row
+     that stood here right-aligned the figure: it ended on R but started mid-column (edge-left on
+     all three). The list's border keeps the 8px inset floor: raising it to --s-4 pushes the hero
+     past the fold (SR-1; measured 31.4px over before the one-step trims below), so the margins
+     above tighten instead */
+  .nf-stats { grid-template-columns: minmax(0, 1fr); gap: var(--s-1); border-top: 1px solid var(--line); padding-top: var(--s-2); }
+  .nf-stats > div { border-top: 0; padding-top: 0; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: 0; align-items: start; }
+  .nf-stats > div .t-small { grid-column: 1 / 10; grid-row: 1; line-height: 26px; }
+  .nf-stats > div .t-stat { grid-column: 10 / -1; grid-row: 1; justify-self: start; font-size: 26px; }
+  .nf .nf-line { margin-top: var(--s-4); }
+  .nf .btn-row { margin-top: var(--s-4); }
+  .nf-legal { margin-top: var(--s-4); }
+  .nf > .wrap { padding-bottom: var(--s-5); }
+  .nav:not(.is-open) .nav__actions { display: none; }
+  .nav:not(.is-open) .nav__actions + .nav__toggle { margin-left: auto; }
+}
+@media (max-width: 359px) {
+  /* at 320 the first receipt row sat across the narrow walk's fold line (640px, its text box at
+     624-656): the row steps fully below the fold (its box starts at ~656 under this margin), and
+     the fold lands in the clear gap between the terminal and the list's border */
+  .nf-stats { margin-top: var(--s-7); }
+}
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="nav__logo" href="/"><span class="mark mark--initial" aria-hidden="true">a</span>awsmadi</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item"><a class="nav__link" href="/work/">Work</a></div>
+      <div class="nav__item"><a class="nav__link" href="/proof/">Proof</a></div>
+      <div class="nav__item"><a class="nav__link" href="/method/">Method</a></div>
+      <div class="nav__item"><a class="nav__link" href="/#elsewhere">Elsewhere</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary" rel="me" href="https://github.com/awsmadi">Open GitHub profile</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+<main id="top">
+  <section class="nf" aria-labelledby="nf-h">
+    <div class="wrap"><div class="hero-text grid">
+      <div class="span-6">
+        <p class="t-label">404 — fail closed</p>
+        <h1 id="nf-h">No such page.</h1>
+        <p class="nf-line">Nothing lives at this address, and this site would rather say so than guess.</p>
+        <div class="btn-row">
+          <a class="btn btn--primary" href="/">Open the front page<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+        </div>
+      </div>
+      <div class="nf-art span-6 start-7" role="img" aria-label="A request for a missing address answers 404 and fails closed instead of redirecting or guessing">
+        <div class="ui ui-panel ui-term" aria-hidden="true">
+          <div class="ui-term__head">
+            <span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="ui-term__title">awsmadi.github.io</span>
+            <span class="ui-spacer"></span>
+            <span class="ui-chip ui-chip--plain">status 404</span>
+          </div>
+          <div class="ui-term__screen">
+            <div class="ui-term__track">
+              <div class="ui-term__ln ui-term__cmd"><span class="ui-term__cwd">~</span><span class="ui-term__sig">$</span><span class="ui-term__typed">GET /this-address</span></div>
+              <div class="ui-term__ln ui-term__log"><svg class="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 4.5l7 7M11.5 4.5l-7 7"/></svg><span class="ui-term__path">route</span><span class="ui-term__n">404</span><span class="ui-term__t">no such page</span></div>
+              <div class="ui-term__ln ui-term__log"><svg class="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 4.5l7 7M11.5 4.5l-7 7"/></svg><span class="ui-term__path">sitemap.xml</span><span class="ui-term__n">not listed</span><span class="ui-term__t">9 pages</span></div>
+              <div class="ui-term__ln ui-term__gap" aria-hidden="true"></div>
+              <div class="ui-term__ln ui-term__done"><b>failed closed</b><span class="ui-term__dim">— no redirect, no guess</span></div>
+              <div class="ui-term__ln ui-term__cmd"><span class="ui-term__cwd">~</span><span class="ui-term__sig">$</span><span class="ui-term__typed"></span><i class="ui-term__caret" aria-hidden="true"></i></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="nf-stats" data-moment="counter-rolls">
+        <!-- each figure sits in its cell twice: the rolled .t-stat is aria-hidden (the moment rebuilds
+             its digits as aria-hidden columns and leaves the figure only as aria-label on the <p>, a
+             name ARIA prohibits there), and the .sr-only copy is the plain text assistive tech reads,
+             the same in every mode -->
+        <div><p class="t-stat" aria-hidden="true">9</p><span class="sr-only">9</span><p class="t-small muted"><a href="/sitemap.xml">pages, every one in the sitemap</a></p></div>
+        <div><p class="t-stat" aria-hidden="true">4</p><span class="sr-only">4</span><p class="t-small muted"><a href="/work/">case studies, under Work</a></p></div>
+        <div><p class="t-stat" aria-hidden="true">3</p><span class="sr-only">3</span><p class="t-small muted"><a href="/method/">rules, on Method</a></p></div>
+      </div>
+    </div>
+    <footer class="nf-foot"><p class="nf-legal">awsmadi · &copy; 2026 Madison Hope Steiner · All opinions are my own. <span>A static site. No trackers, no cookies.</span></p></footer>
+    </div>
+  </section>
+</main>
+<script type="module" src="/assets/system.js"></script>
+<script type="module" src="/assets/nav-modal.js"></script>
+</body>
+</html>

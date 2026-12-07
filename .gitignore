@@ -1,0 +1,26 @@
+# build/working notes never publish (also excluded by some global ignores,
+# but the exclusion must travel with the repo)
+tasks/
+
+# taste-skill build state and screenshots (local tooling, not site content)
+.taste-skill/
+shots/
+names.json
+
+# Build-process provenance is off the LIVE TREE only: PRODUCT.md narrates
+# assistant/owner choice attribution (process scaffolding, not site content)
+# and .impeccable/ holds detector-suppression state for local hooks. Both
+# keep working from disk. Note: earlier commits (cff78cc..c2ac265) still
+# carry them, so a push of this history publishes those copies; the owner's
+# publish-time options are to push as is, or to squash-publish a clean root.
+# The count.sh receipts link the main branch, which resolves either way
+# (tools/check-jsonld-drift.mjs checks it); once published, they can be
+# pinned to the published commit's sha. Re-track deliberately if provenance
+# should publish.
+PRODUCT.md
+.impeccable/
+
+# The page-hygiene denylist names terms that must never ship, so it must
+# never ship itself (tools/check-page-hygiene.mjs flags it if git would
+# publish it).
+tools/*.local.txt

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<title>clean</title>
+<meta name="robots" content="noindex">
+<!-- Must-not-flag cases: every line below is a shape a naive reader flags. -->
+<script>const q = "q=a%3Ab"; const t = '<a aria-current="true">'; // TODO never read
+</script>
+<style>.x { width: calc(100% - 2px); } .y::after { content: "%3A"; }</style>
+</head>
+<body>
+<header class="nav"><div class="wrap nav__bar"><a class="nav__logo" href="/">a awsmadi</a><nav><div class="nav__item"><a class="nav__link" href="/work/">Work</a></div><div class="nav__item"><a class="nav__link" href="/proof/">Proof</a></div><div class="nav__item"><a class="nav__link" href="/#elsewhere">Elsewhere</a></div></nav><button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu"></button></div></header>
+<main>
+<!-- TODO: a comment is never shown -->
+<nav aria-label="Breadcrumb"><a href="/">Home</a> <a href="/" aria-current="page">This page</a></nav>
+<ol class="steps"><li>One</li><li aria-current="step">Two</li></ol>
+<p>100% of the runs passed, at 50% of the cost.</p>
+<p><a href="https://github.com/search?q=author%3Aawsmadi&amp;type=pullrequests">author:awsmadi</a></p>
+<div data-diagram='{"q":"a > b%3Ac","n":{"m":{"k":1}}}'></div>
+<pre><code>[package]
+name = "guard"
+[dependencies]
+serde = { version = "1" }
+{"rule":{"id":1}}
+curl "https://api.github.com/search?q=repo%3Aawslabs+author%3Ame"
+printf "%02x %2d\n"
+// TODO: tighten the regex
+Hello {{ user.name }}, set [your-token] here</code></pre>
+<p>Prose with inline <code>%2F</code> code is read as code.</p>
+<div class="ui ui-term" aria-hidden="true"><div class="ui-term__ln">GET /search?q=a%3Ab</div><div class="ui-term__ln"><span>TODO</span> FIXME</div></div>
+<p>An escaped sample: &lt;a aria-current="true"&gt;</p>
+</main>
+<footer class="footer"><p>All opinions are <em>my own</em>.</p></footer>
+<script type="module" src="/assets/nav-modal.js?v=2"></script>
+</body>
+</html>

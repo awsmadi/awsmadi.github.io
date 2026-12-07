@@ -1,0 +1,8 @@
+# Receipts fixture: three count.sh links with inconsistent refs.
+# Pins the receipt branches: a multi-ref set (RECEIPT SHAS), a ref that is
+# neither a full sha nor the publish branch (RECEIPT REF: a short sha, the
+# realistic slip), and the ancestor check on the two fake shas (RECEIPT 404
+# each), which runs because the runner builds a repository around this tree.
+- (https://github.com/awsmadi/awsmadi.github.io/blob/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/tools/count.sh)
+- (https://github.com/awsmadi/awsmadi.github.io/blob/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb/tools/count.sh)
+- (https://github.com/awsmadi/awsmadi.github.io/blob/cff78cc/tools/count.sh)
